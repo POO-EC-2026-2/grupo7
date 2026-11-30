@@ -1,21 +1,22 @@
 package Controller;
 
-
 import Model.Usuario;
 import Model.UsuarioDAO;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
 
-/** Recebe as ações de usuário e solicita ao DAO o acesso aos dados. */
+// Classe das ações de usuário e solicitações ao DAO do acesso aos dados.
 public class UsuarioController {
+    // Atributos.
     private final UsuarioDAO usuarioDAO;
 
+    // Construtor.
     public UsuarioController() {
-        // O Controller coordena a solicitação; o DAO é quem conversa com o banco.
         usuarioDAO = new UsuarioDAO();
     }
 
+    // Métodos CREATE - Cadastra usuários.
     public void cadastrarUsuario(Usuario usuario) {
         try {
             usuarioDAO.salvar(usuario);
@@ -45,6 +46,7 @@ public class UsuarioController {
         }
     }
 
+    // Métodos READ - Informa usuários.
     public ArrayList<Usuario> listarUsuarios() {
         try {
             return usuarioDAO.listarTodos();
@@ -75,6 +77,7 @@ public class UsuarioController {
         }
     }
 
+    // Métodos READ - Informa universidades.
     public ArrayList<String> listarUniversidades() {
         try {
             return usuarioDAO.listarUniversidades();
@@ -83,6 +86,7 @@ public class UsuarioController {
         }
     }
 
+    // Método utilizado para autenticar usuários.
     public Usuario autenticarUsuario(String email, String senha) {
         try {
             return usuarioDAO.autenticar(email, senha);
@@ -91,7 +95,7 @@ public class UsuarioController {
         }
     }
 
-    // Método utilizado para atualizar atualizar usuario.
+    // Métodos UPDATE - Atualiza usuários.
     public boolean atualizarUsuario(String nome, String novoNome, String novaUniversidade, String novoCurso) {
         Usuario usuario = buscarUsuario(nome);
 
@@ -106,7 +110,6 @@ public class UsuarioController {
         }
     }
 
-    // Método utilizado para atualizar atualizar perfil.
     public boolean atualizarPerfil(String emailAtual, Usuario usuario) {
         try {
             return usuarioDAO.atualizarPerfil(emailAtual, usuario);
@@ -120,7 +123,7 @@ public class UsuarioController {
         }
     }
 
-    // Método utilizado para remover excluir usuario.
+    // Método DELETE - Exclui usuários.
     public boolean excluirUsuario(String nome) {
         Usuario usuario = buscarUsuario(nome);
 
