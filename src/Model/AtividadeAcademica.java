@@ -17,7 +17,7 @@ public class AtividadeAcademica {
         return tipo;
     }
 
-    // Getter da descricao da atividade.
+    // Getter da descrição da atividade.
     public String getDescricao() {
         return descricao;
     }
@@ -27,7 +27,7 @@ public class AtividadeAcademica {
         this.tipo = tipo;
     }
 
-    // Setter da descricao da atividade.
+    // Setter da descrição da atividade.
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
