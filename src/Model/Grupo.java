@@ -6,14 +6,10 @@ import java.util.UUID;
 
 // Classe de grupos universitários e seus participantes.
 public class Grupo {
-    // Identificador único do grupo.
+    // Atributos do grupo.
     private final String id;
-
-    // Informações do grupo.
     private String nome;
     private String descricao;
-
-    // Criador e lista de participantes.
     private final Usuario criador;
     private final List<Usuario> participantes;
 
