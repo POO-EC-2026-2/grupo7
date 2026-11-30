@@ -17,7 +17,7 @@ public class Atletica {
         return nome;
     }
 
-    // Getter da descricao da atlética.
+    // Getter da descrição da atlética.
     public String getDescricao() {
         return descricao;
     }
@@ -27,7 +27,7 @@ public class Atletica {
         this.nome = nome;
     }
 
-    // Setter da descricao da atlética.
+    // Setter da descrição da atlética.
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
