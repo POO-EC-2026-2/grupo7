@@ -114,7 +114,7 @@ public class Evento {
         this.organizador = organizador;
     }
 
-    // Métodos para gerenciar os participantes do evento.
+    // Método para gerenciar os participantes do evento.
     public void adicionarParticipante(Usuario usuario) {
         if (usuario != null && !participantes.contains(usuario)) {
             participantes.add(usuario);
