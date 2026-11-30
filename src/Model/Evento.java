@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** Representa um evento e seus dados principais. */
+// Classe de eventos e seus dados principais.
 public class Evento {
-    // Atributos do evento
+    // Atributos do evento.
     private final String id;
     private String titulo;
     private String data;
@@ -16,12 +16,12 @@ public class Evento {
     private Usuario organizador;
     private List<Usuario> participantes;
 
-    // Construtor com informações básicas do evento
+    // Construtor com informações básicas do evento.
     public Evento(String data, String horario, String local, String descricao) {
         this("Evento", data, horario, local, descricao, null);
     }
 
-    // Construtores com todas as informações do evento
+    // Construtores com todas as informações do evento.
     public Evento(String titulo, String data, String horario, String local, String descricao, Usuario organizador) {
         this.id = UUID.randomUUID().toString();
         this.titulo = titulo;
@@ -44,69 +44,77 @@ public class Evento {
         this.participantes = new ArrayList<>();
     }
 
+    // Getter do id do evento.
     public String getId() {
         return id;
     }
 
+    // Getter do título do evento.
     public String getTitulo() {
         return titulo;
     }
 
+    // Getter da data do evento.
     public String getData() {
         return data;
     }
 
+    // Getter do horário do evento.
     public String getHorario() {
         return horario;
     }
 
+    // Getter do local do evento.
     public String getLocal() {
         return local;
     }
 
+    // Getter da descrição do evento.
     public String getDescricao() {
         return descricao;
     }
 
+    // Getter do organizador do evento.
     public Usuario getOrganizador() {
         return organizador;
     }
 
+    // Getter dos participantes do evento.
     public List<Usuario> getParticipantes() {
         return new ArrayList<>(participantes);
     }
 
+    // Setter do título do evento.
     public void setTitulo(String titulo) {
         this.titulo = titulo;
     }
 
-    // Método utilizado para atualizar data.
+    // Setter da data do evento.
     public void setData(String data) {
         this.data = data;
     }
 
-    // Método utilizado para atualizar horario.
+    // Setter do horário do evento.
     public void setHorario(String horario) {
         this.horario = horario;
     }
 
-    // Método utilizado para atualizar local.
+    // Setter do local do evento.
     public void setLocal(String local) {
         this.local = local;
     }
 
-    // Método utilizado para atualizar descricao.
+    // Setter da descrição do evento.
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 
-    // Método utilizado para atualizar organizador.
+    // Setter do organizador do evento.
     public void setOrganizador(Usuario organizador) {
         this.organizador = organizador;
     }
 
-    // Métodos para gerenciar os participantes do evento
-    // A lista é alterada por métodos próprios, mantendo o controle dentro da classe.
+    // Métodos para gerenciar os participantes do evento.
     public void adicionarParticipante(Usuario usuario) {
         if (usuario != null && !participantes.contains(usuario)) {
             participantes.add(usuario);
