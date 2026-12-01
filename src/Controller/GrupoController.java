@@ -96,7 +96,7 @@ public class GrupoController {
         return grupoDAO.excluir(id);
     }
 
-    // Método CREATE - Participar de um grupo.
+    // Método CREATE - Adiciona usuário a um grupo.
     public boolean participarGrupo(String grupoId, Usuario usuario) {
         if (grupoId == null || usuario == null) {
             return false;
@@ -105,7 +105,7 @@ public class GrupoController {
         return grupoDAO.participar(grupoId, usuario);
     }
 
-    // Método DELETE - Sair de um grupo.
+    // Método DELETE - Remove usuário de um grupo.
     public boolean sairGrupo(String grupoId, Usuario usuario) {
         if (grupoId == null || usuario == null) {
             return false;
