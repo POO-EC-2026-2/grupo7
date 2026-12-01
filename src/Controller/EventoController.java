@@ -85,7 +85,7 @@ public class EventoController {
         return eventoDAO.adicionarParticipante(id, usuario);
     }
 
-    // Método DELETE - Remove inscrição do usuário de um evento.
+    // Método DELETE - Remove inscrição de usuário de um evento.
     public boolean sairEvento(String id, Usuario usuario) {
         if (id == null || usuario == null) {
             return false;
