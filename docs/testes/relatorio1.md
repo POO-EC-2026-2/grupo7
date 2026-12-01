@@ -8,6 +8,8 @@
 
 No commit a9c704a, foram adicionadas as classes Model:
 
+
+
 \- Usuario
 
 \- Grupo
@@ -21,6 +23,8 @@ No commit a9c704a, foram adicionadas as classes Model:
 
 
 No commit 4cdfed8, foram adicionadas as classes Controller:
+
+
 
 \- UsuarioController
 
@@ -44,13 +48,13 @@ Os demais commits (até 244a962) alteraram formatação e comentários.
 
 Na versão adb4a8f, foram realizadas:
 
+
+
 \- Revisão das alterações do código.
 
 \- Compilação dos cinco Models.
 
-\- Compilação dos Models junto de AtleticaController e
-
-&#x20; AtividadeAcademicaController.
+\- Compilação dos Models junto de AtleticaController e AtividadeAcademicaController.
 
 \- Tentativa de compilação conjunta de todas as classes disponíveis.
 
@@ -76,9 +80,7 @@ Na versão adb4a8f, foram realizadas:
 
 
 
-As classes UsuarioController, GrupoController e EventoController
-
-dependem de classes DAOs que estão pendentes:
+As classes UsuarioController, GrupoController e EventoController dependem de classes DAOs que estão pendentes:
 
 
 
@@ -90,9 +92,7 @@ dependem de classes DAOs que estão pendentes:
 
 
 
-Cada DAO ausente gerou três erros: na importação, na declaração
-
-do atributo e na instanciação, resultando nos 9 erros mencionados.
+Cada DAO ausente gerou três erros: na importação, na declaração do atributo e na instanciação, resultando nos 9 erros mencionados.
 
 
 
@@ -100,9 +100,7 @@ do atributo e na instanciação, resultando nos 9 erros mencionados.
 
 
 
-Foram avaliadas as classes AtleticaController e AtividadeAcademicaController,
-
-junto aos respectivos Models.
+Foram avaliadas as classes AtleticaController e AtividadeAcademicaController, junto aos respectivos Models.
 
 
 
@@ -119,6 +117,4 @@ junto aos respectivos Models.
 | Excluir e confirmar ausência | Passou | Passou |
 
 | Buscar, atualizar e excluir registro inexistente | Passou | Passou |
-
-
 
