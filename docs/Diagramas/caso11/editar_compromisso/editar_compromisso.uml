@@ -1,0 +1,45 @@
+@startuml
+
+title Caso de uso 11.3 - Editar compromisso pessoal
+
+|Usuário|
+start
+:Tela da agenda aberta;
+:Selecionar o dia do compromisso;
+:Encontrar compromisso pessoal que deseja editar;
+
+|CampusHub|
+:Exibir botão "Editar";
+
+|Usuário|
+:Clicar em "Editar";
+:Alterar os campos desejados;
+
+repeat
+:Clicar em "Salvar alterações";
+
+|CampusHub|
+if(Todos os campos obrigatórios foram preenchidos?) then (Sim)
+if(Os horários informados estão no formato correto?) then (Sim)
+if(O término está vazio ou não é anterior ao início?) then (Sim)
+:Atualizar os dados do compromisso pessoal;
+:Limpar formulário;
+:Exibir a data do compromisso no calendário;
+:Atualizar lista de compromissos;
+stop
+else(Não)
+:Exibir aviso "O término não pode ser anterior ao início.";
+endif
+else(Não)
+:Exibir aviso "Confira o horário informado. Utilize o formato HH:mm.";
+endif
+else(Não)
+:Exibir aviso indicando os campos obrigatórios;
+endif
+
+|Usuário|
+:Fechar o aviso e corrigir os campos;
+
+repeat while ()
+
+@enduml

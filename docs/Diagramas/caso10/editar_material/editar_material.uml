@@ -1,0 +1,45 @@
+@startuml
+
+title Caso de uso 10.4 - Editar material de estudo
+
+|Usuário|
+start
+:Tela de materiais de estudo aberta;
+:Encontrar material que deseja editar;
+
+|CampusHub|
+if(O material é desse usuário?) then (Sim)
+:Exibir botão "Editar";
+
+|Usuário|
+:Clicar em "Editar";
+:Alterar os campos desejados;
+
+repeat
+:Clicar em "Salvar alterações";
+
+|CampusHub|
+if(Todos os campos obrigatórios foram preenchidos?) then (Sim)
+:Atualizar os dados do material;
+:Exibir "As alterações foram salvas.";
+:Limpar formulário;
+:Atualizar lista de materiais;
+stop
+else(Não)
+:Exibir aviso "Preencha os campos obrigatórios.";
+endif
+
+|Usuário|
+:Fechar o aviso e corrigir os campos;
+
+repeat while ()
+-[hidden]->
+detach
+
+else(Não)
+|CampusHub|
+:Não exibir botão "Editar";
+stop
+endif
+
+@enduml

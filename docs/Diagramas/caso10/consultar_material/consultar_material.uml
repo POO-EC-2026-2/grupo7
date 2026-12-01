@@ -1,0 +1,33 @@
+@startuml
+
+title Caso de uso 10.1 - Consultar materiais de estudo
+
+|Usuário|
+start
+:Tela principal aberta;
+:Clicar em "Acadêmico";
+
+|CampusHub|
+:Abrir tela acadêmica;
+
+|Usuário|
+:Abrir tela de materiais de estudo;
+
+|CampusHub|
+:Buscar materiais cadastrados;
+:Exibir tela de materiais de estudo;
+if(Há materiais cadastrados?) then (Sim)
+:Exibir materiais do mais recente para o mais antigo;
+:Exibir as informações de cada material;
+
+|Usuário|
+:Percorrer a lista e consultar os materiais;
+stop
+
+else(Não)
+|CampusHub|
+:Exibir "Nenhum material encontrado.\nExperimente alterar sua pesquisa ou publicar um novo material.";
+stop
+endif
+
+@enduml

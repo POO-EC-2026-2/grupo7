@@ -1,0 +1,37 @@
+@startuml
+
+title Caso de uso 11.1 - Consultar agenda
+
+|Usuário|
+start
+:Tela principal aberta;
+:Clicar em "Acadêmico";
+
+|CampusHub|
+:Abrir tela acadêmica;
+
+|Usuário|
+:Abrir agenda;
+
+|CampusHub|
+:Exibir calendário e compromissos do dia atual;
+
+|Usuário|
+:Navegar entre os meses;
+:Selecionar o dia que deseja consultar;
+
+|CampusHub|
+:Buscar compromissos pessoais do usuário\ne eventos acadêmicos aprovados para o dia;
+if(Há compromissos para o dia selecionado?) then (Sim)
+:Exibir compromissos em ordem de horário;
+
+|Usuário|
+:Consultar as informações dos compromissos;
+stop
+else(Não)
+|CampusHub|
+:Exibir "Nenhum compromisso para este dia.";
+stop
+endif
+
+@enduml

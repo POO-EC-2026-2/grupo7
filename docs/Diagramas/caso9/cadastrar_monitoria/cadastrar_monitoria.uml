@@ -1,0 +1,30 @@
+@startuml
+
+title Caso de uso 9.2 - Cadastrar monitoria
+
+|Usuário|
+start
+:Tela de monitorias aberta;
+:Preencher disciplina, título e descrição;
+:Selecionar modalidade;
+:Preencher local ou link;
+
+repeat
+:Clicar em "Cadastrar monitoria";
+
+|CampusHub|
+if(Todos os campos foram preenchidos?) then (Sim)
+:Cadastrar monitoria com os dados do autor;
+:Limpar formulário;
+:Atualizar lista de monitorias;
+stop
+else(Não)
+:Exibir aviso de campos obrigatórios\n"Preencha todos os campos para continuar.";
+endif
+
+|Usuário|
+:Fechar o aviso e corrigir os campos;
+
+repeat while ()
+
+@enduml

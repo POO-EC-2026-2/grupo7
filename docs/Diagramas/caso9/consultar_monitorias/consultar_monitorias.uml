@@ -1,0 +1,32 @@
+@startuml
+
+title Caso de uso 9.1 - Consultar monitorias
+
+|Usuário|
+start
+:Tela principal aberta;
+:Clicar em "Acadêmico";
+
+|CampusHub|
+:Abrir tela acadêmica;
+
+|Usuário|
+:Abrir tela de monitorias;
+
+|CampusHub|
+:Buscar monitorias cadastradas;
+:Exibir tela de monitorias;
+if(Há monitorias cadastradas?) then (Sim)
+:Exibir monitorias da mais recente para a mais antiga;
+:Exibir as informações de cada monitoria;
+
+|Usuário|
+:Percorrer a lista e consultar as monitorias;
+stop
+else(Não)
+|CampusHub|
+:Exibir "Ainda não existem monitorias cadastradas.";
+endif
+stop
+
+@enduml
