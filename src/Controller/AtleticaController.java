@@ -3,24 +3,26 @@ package Controller;
 import Model.Atletica;
 import java.util.ArrayList;
 
+// Classe de controle das atléticas.
 public class AtleticaController {
+    // Atributos.
     private ArrayList<Atletica> atleticas;
 
+    // Construtor.
     public AtleticaController() {
         atleticas = new ArrayList<>();
     }
 
-    // CREATE - Cadastrar atlética
+    // Método CREATE - Cadastrar atléticas.
     public void cadastrarAtletica(Atletica atletica) {
         atleticas.add(atletica);
     }
 
-    // READ - Listar atléticas
+    // Métodos READ - Informar atléticas.
     public ArrayList<Atletica> listarAtleticas() {
         return new ArrayList<>(atleticas);
     }
 
-    // READ - Buscar atlética pelo nome
     public Atletica buscarAtletica(String nome) {
         for (Atletica atletica : atleticas) {
             if (atletica.getNome().equalsIgnoreCase(nome)) {
@@ -31,7 +33,7 @@ public class AtleticaController {
         return null;
     }
 
-    // UPDATE - Atualizar atlética
+    // Método UPDATE - Atualizar atléticas.
     public boolean atualizarAtletica(String nome, String novoNome, String novaDescricao) {
         Atletica atletica = buscarAtletica(nome);
 
@@ -44,7 +46,7 @@ public class AtleticaController {
         return false;
     }
 
-    // DELETE - Excluir atlética
+    // Método DELETE - Excluir atléticas.
     public boolean excluirAtletica(String nome) {
         Atletica atletica = buscarAtletica(nome);
 
