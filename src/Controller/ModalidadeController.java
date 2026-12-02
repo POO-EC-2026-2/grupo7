@@ -6,23 +6,26 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+// Classe de controle das modalidades esportivas.
 public class ModalidadeController {
-    // Compartilha os dados em memória entre as telas durante a execução.
+    // Atributos.
     private static final ModalidadeController instancia = new ModalidadeController();
 
     private final ArrayList<Modalidade> modalidades;
 
+    // Construtor.
     private ModalidadeController() {
         modalidades = new ArrayList<>();
 
         carregarDadosDemonstrativos();
     }
 
+    // Método READ - Consulta e informa dados.
     public static ModalidadeController getInstancia() {
         return instancia;
     }
 
-    // Dados demonstrativos: substituir pela relação oficial da Atlética.
+    // Método auxiliar.
     private void carregarDadosDemonstrativos() {
         modalidades.add(new Modalidade("Futsal", "Coletiva", "Modalidade esportiva praticada em equipe."));
 
@@ -37,12 +40,12 @@ public class ModalidadeController {
         modalidades.add(new Modalidade("Natação", "Individual", "Modalidade esportiva praticada em ambiente aquático."));
     }
 
-    // Retorna uma cópia da lista.
+    // Método READ - Consulta e informa dados.
     public List<Modalidade> listarTodas() {
         return new ArrayList<>(modalidades);
     }
 
-    // Pesquisa por nome e descrição, com filtro por categoria.
+    // Método READ - Consulta e informa dados.
     public List<Modalidade> filtrar(String pesquisa, String categoria) {
         String termo = pesquisa == null ? "" : pesquisa.trim().toLowerCase(Locale.ROOT);
         List<Modalidade> resultado = new ArrayList<>();
