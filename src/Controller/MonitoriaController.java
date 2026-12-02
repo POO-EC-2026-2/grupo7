@@ -5,21 +5,24 @@ import Model.Monitoria;
 import java.util.ArrayList;
 import java.util.List;
 
+// Classe de controle das monitorias acadêmicas.
 public class MonitoriaController {
-    // Compartilha os dados em memória entre as telas durante a execução.
+    // Atributos.
     private static final MonitoriaController instancia = new MonitoriaController();
 
     private final List<Monitoria> monitorias;
 
+    // Construtor.
     private MonitoriaController() {
         monitorias = new ArrayList<>();
     }
 
+    // Método READ - Consulta e informa dados.
     public static MonitoriaController getInstancia() {
         return instancia;
     }
 
-    // Cadastrar monitoria
+    // Método CREATE - Cadastra ou registra informações.
     public Monitoria cadastrar(String autorEmail, String autorNome, String disciplina, String titulo, String descricao, String modalidade, String localOuLink) {
         Monitoria monitoria = new Monitoria(autorEmail, autorNome, disciplina, titulo, descricao, modalidade, localOuLink);
 
@@ -28,7 +31,7 @@ public class MonitoriaController {
         return monitoria;
     }
 
-    // Listar todas, da mais recente para a mais antiga
+    // Método READ - Consulta e informa dados.
     public List<Monitoria> listarTodas() {
         List<Monitoria> resultado = new ArrayList<>(monitorias);
 
@@ -46,7 +49,7 @@ public class MonitoriaController {
         return resultado;
     }
 
-    // Buscar pelo ID
+    // Método READ - Consulta e informa dados.
     public Monitoria buscarPorId(String id) {
         for (Monitoria monitoria : monitorias) {
             if (monitoria.getId().equals(id)) {
@@ -57,7 +60,7 @@ public class MonitoriaController {
         return null;
     }
 
-    // Editar monitoria
+    // Método UPDATE - Atualiza informações.
     public boolean editar(String id, String autorEmail, String disciplina, String titulo, String descricao, String modalidade, String localOuLink) {
         Monitoria monitoria = buscarPorId(id);
 
@@ -74,7 +77,7 @@ public class MonitoriaController {
         return true;
     }
 
-    // Excluir monitoria
+    // Método DELETE - Exclui ou remove informações.
     public boolean excluir(String id, String autorEmail) {
         Monitoria monitoria = buscarPorId(id);
 
