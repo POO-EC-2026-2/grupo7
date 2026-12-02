@@ -1,9 +1,10 @@
 package Model;
 
-// Biblioteca
 import java.util.UUID;
 
+// Classe responsável por representar um campeonato e suas informações.
 public class Campeonato {
+    // Atributos da classe.
     private final String id;
     private String nome;
     private String modalidade;
@@ -11,6 +12,7 @@ public class Campeonato {
     private String periodo;
     private String status;
 
+    // Construtor com as informações necessárias para criar um campeonato.
     public Campeonato(String nome, String modalidade, String descricao, String periodo, String status) {
         this.id = UUID.randomUUID().toString();
         this.nome = nome;
@@ -20,52 +22,57 @@ public class Campeonato {
         this.status = status;
     }
 
-    // Métodos Getters
+    // Getter do id.
     public String getId() {
         return id;
     }
 
+    // Getter do nome.
     public String getNome() {
         return nome;
     }
 
+    // Getter da modalidade.
     public String getModalidade() {
         return modalidade;
     }
 
+    // Getter da descrição.
     public String getDescricao() {
         return descricao;
     }
 
+    // Getter do período.
     public String getPeriodo() {
         return periodo;
     }
 
+    // Getter do status.
     public String getStatus() {
         return status;
     }
 
-    // Métodos Setters
+    // Setter do nome.
     public void setNome(String nome) {
         this.nome = nome;
     }
 
-    // Método utilizado para atualizar modalidade.
+    // Setter da modalidade.
     public void setModalidade(String modalidade) {
         this.modalidade = modalidade;
     }
 
-    // Método utilizado para atualizar descricao.
+    // Setter da descrição.
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 
-    // Método utilizado para atualizar periodo.
+    // Setter do período.
     public void setPeriodo(String periodo) {
         this.periodo = periodo;
     }
 
-    // Método utilizado para atualizar status.
+    // Setter do status.
     public void setStatus(String status) {
         this.status = status;
     }
