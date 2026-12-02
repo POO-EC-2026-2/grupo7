@@ -6,22 +6,25 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+// Classe de controle dos campeonatos da Atlética.
 public class CampeonatoController {
-    // Compartilha os dados em memória entre as telas durante a execução.
+    // Atributos.
     private static final CampeonatoController instancia = new CampeonatoController();
 
     private final ArrayList<Campeonato> campeonatos;
 
+    // Construtor.
     private CampeonatoController() {
         campeonatos = new ArrayList<>();
         carregarDadosDemonstrativos();
     }
 
+    // Método READ - Consulta e informa dados.
     public static CampeonatoController getInstancia() {
         return instancia;
     }
 
-    // Dados demonstrativos
+    // Método auxiliar.
     private void carregarDadosDemonstrativos() {
         campeonatos.add(new Campeonato(
                 "Copa Universitária de Futsal",
@@ -64,10 +67,12 @@ public class CampeonatoController {
         ));
     }
 
+    // Método READ - Consulta e informa dados.
     public List<Campeonato> listarTodos() {
         return new ArrayList<>(campeonatos);
     }
 
+    // Método READ - Consulta e informa dados.
     public List<Campeonato> filtrar(String pesquisa, String status) {
         String termo = pesquisa == null ? "" : pesquisa.trim().toLowerCase(Locale.ROOT);
         List<Campeonato> resultado = new ArrayList<>();
