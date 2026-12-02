@@ -1,0 +1,32 @@
+@startuml
+
+title Caso de uso 13.2 - Consultar equipes e seletivas
+
+|Usuário|
+start
+:Tela da atlética aberta;
+:Clicar em "Equipes e seletivas";
+
+|CampusHub|
+:Exibir tela com lista de equipes e filtros;
+
+|Usuário|
+:Digitar um termo de busca ou filtrar por presença de seletiva, se desejar;
+
+|CampusHub|
+:Buscar equipes pelo nome, modalidade ou descrição;
+:Aplicar filtro de seletiva;
+:Atualizar quantidade de equipes encontradas;
+if(Há equipes correspondentes?) then (Sim)
+:Exibir equipes e informações sobre suas seletivas;
+
+|Usuário|
+:Consultar as equipes e seletivas disponíveis;
+stop
+else(Não)
+|CampusHub|
+:Exibir "Nenhuma equipe encontrada.";
+stop
+endif
+
+@enduml

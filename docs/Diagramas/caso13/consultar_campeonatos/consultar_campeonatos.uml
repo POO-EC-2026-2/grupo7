@@ -1,0 +1,32 @@
+@startuml
+
+title Caso de uso 13.3 - Consultar campeonatos
+
+|Usuário|
+start
+:Tela da atlética aberta;
+:Clicar em "Campeonatos";
+
+|CampusHub|
+:Exibir tela com lista de campeonatos e filtros;
+
+|Usuário|
+:Digitar um termo de busca ou selecionar um status, se desejar;
+
+|CampusHub|
+:Buscar campeonatos pelo nome, modalidade ou descrição;
+:Aplicar filtro de status;
+:Atualizar quantidade de competições encontradas;
+if(Há campeonatos correspondentes?) then (Sim)
+:Exibir campeonatos e suas informações;
+
+|Usuário|
+:Consultar os campeonatos disponíveis;
+stop
+else(Não)
+|CampusHub|
+:Exibir "Nenhuma competição encontrada.";
+stop
+endif
+
+@enduml

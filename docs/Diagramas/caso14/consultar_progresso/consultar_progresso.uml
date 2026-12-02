@@ -1,0 +1,20 @@
+@startuml
+
+title Caso de uso 14.4 - Consultar progresso e pontuação
+
+|Usuário|
+start
+:Tela principal aberta;
+:Abrir mapa do campus;
+
+|CampusHub|
+:Consultar missões concluídas pelo usuário;
+:Contar missões concluídas;
+:Calcular pontuação pelas recompensas das missões concluídas;
+:Exibir quantidade de missões concluídas e total de pontos;
+
+|Usuário|
+:Consultar seu progresso e pontuação;
+stop
+
+@enduml

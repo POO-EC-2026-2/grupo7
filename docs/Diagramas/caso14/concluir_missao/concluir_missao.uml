@@ -1,0 +1,30 @@
+@startuml
+
+title Caso de uso 14.3 - Concluir missão
+
+|Usuário|
+start
+:Tela do mapa aberta;
+:Clicar no marcador de um ponto com missão;
+
+|CampusHub|
+:Buscar missão vinculada ao ponto;
+if(O usuário já concluiu essa missão?) then (Sim)
+:Exibir título da missão e aviso\n"Você já concluiu esta missão!";
+stop
+else(Não)
+:Exibir informações da missão e sua recompensa;
+:Exibir botão "Concluir missão";
+
+|Usuário|
+:Clicar em "Concluir missão";
+
+|CampusHub|
+:Registrar missão como concluída pelo usuário;
+:Recalcular total de pontos e missões concluídas;
+:Atualizar progresso exibido;
+:Exibir aviso de missão concluída\ncom a quantidade de pontos recebidos;
+stop
+endif
+
+@enduml

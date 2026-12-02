@@ -1,0 +1,29 @@
+@startuml
+
+title Caso de uso 14.2 - Consultar pontos de interesse e missões
+
+|Usuário|
+start
+:Tela do mapa aberta;
+:Clicar no marcador de um ponto de interesse;
+
+|CampusHub|
+:Buscar missão vinculada ao ponto;
+if(O ponto possui missão?) then (Sim)
+if(O usuário já concluiu essa missão?) then (Sim)
+:Exibir título da missão e aviso\n"Você já concluiu esta missão!";
+stop
+else(Não)
+:Exibir nome e descrição do ponto;
+:Exibir título, descrição e recompensa da missão;
+endif
+
+else(Não)
+:Exibir nome e descrição do ponto;
+endif
+
+|Usuário|
+:Consultar as informações do ponto;
+stop
+
+@enduml

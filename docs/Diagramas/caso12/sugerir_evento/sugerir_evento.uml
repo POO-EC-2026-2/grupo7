@@ -1,0 +1,39 @@
+@startuml
+
+title Caso de uso 12.2 - Sugerir evento acadêmico
+
+|Usuário|
+start
+:Tela da agenda aberta;
+:Selecionar tipo "EVENTO_ACADEMICO" e categoria;
+:Preencher título, data e horário de início;
+:Informar descrição, local e horário de término, se desejar(opcionais);
+
+repeat
+:Clicar em "Adicionar à agenda";
+
+|CampusHub|
+if(Todos os campos obrigatórios foram preenchidos?) then (Sim)
+if(Os horários informados estão no formato correto?) then (Sim)
+if(O término está vazio ou não é anterior ao início?) then (Sim)
+:Cadastrar sugestão com status PENDENTE;
+:Exibir "Seu evento foi enviado para análise.\nEle aparecerá na agenda coletiva após a aprovação.";
+:Limpar formulário;
+:Atualizar lista de sugestões;
+stop
+else(Não)
+:Exibir aviso "O término não pode ser anterior ao início.";
+endif
+else(Não)
+:Exibir aviso "Confira o horário informado. Utilize o formato HH:mm.";
+endif
+else(Não)
+:Exibir aviso indicando os campos obrigatórios;
+endif
+
+|Usuário|
+:Fechar o aviso e corrigir os campos;
+
+repeat while ()
+
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+
+title Caso de uso 13.1 - Consultar modalidades esportivas
+
+|Usuário|
+start
+:Tela da atlética aberta;
+:Clicar em "Modalidades esportivas";
+
+|CampusHub|
+:Exibir tela com lista de modalidades e filtros;
+
+|Usuário|
+:Digitar um termo de busca ou selecionar uma categoria, se desejar;
+
+|CampusHub|
+:Buscar modalidades pelo nome ou descrição;
+:Aplicar filtro de categoria;
+:Atualizar quantidade de modalidades encontradas;
+if(Há modalidades correspondentes?) then (Sim)
+:Exibir modalidades e suas informações;
+
+|Usuário|
+:Consultar as modalidades disponíveis;
+stop
+else(Não)
+|CampusHub|
+:Exibir "Nenhuma modalidade encontrada.";
+stop
+endif
+
+@enduml

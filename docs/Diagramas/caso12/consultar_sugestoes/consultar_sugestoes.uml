@@ -1,0 +1,24 @@
+@startuml
+
+title Caso de uso 12.1 - Consultar sugestões acadêmicas
+
+|Usuário|
+start
+:Tela da agenda aberta;
+:Consultar a seção de sugestões;
+
+|CampusHub|
+:Buscar sugestões feitas pelo usuário;
+if(Há sugestões cadastradas?) then (Sim)
+:Exibir título, data e status de cada sugestão;
+
+|Usuário|
+:Consultar as sugestões e acompanhar seus status;
+stop
+else(Não)
+|CampusHub|
+:Exibir "Você ainda não sugeriu nenhum evento.";
+stop
+endif
+
+@enduml
