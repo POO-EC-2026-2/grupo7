@@ -35,7 +35,6 @@ public class MonitoriaController {
     public List<Monitoria> listarTodas() {
         List<Monitoria> resultado = new ArrayList<>(monitorias);
 
-        // Mostra primeiro as monitorias cadastradas mais recentemente.
         for (int i = 0; i < resultado.size(); i++) {
             for (int j = i + 1; j < resultado.size(); j++) {
                 if (resultado.get(j).getDataCriacao().isAfter(resultado.get(i).getDataCriacao())) {
