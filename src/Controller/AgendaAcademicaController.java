@@ -9,23 +9,23 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+// Classe de controle dos compromissos e eventos da agenda acadêmica.
 public class AgendaAcademicaController {
-    // Compartilha os dados em memória entre as telas durante a execução.
+    // Atributos.
     private static final AgendaAcademicaController instancia = new AgendaAcademicaController();
 
     private final List<CompromissoAcademico> compromissos = new ArrayList<>();
 
+    // Construtor.
     private AgendaAcademicaController() {
     }
 
+    // Método READ - Consulta e informa dados.
     public static AgendaAcademicaController getInstancia() {
         return instancia;
     }
 
-    // ==========================================
-    // CADASTRO DE COMPROMISSO PESSOAL
-    // ==========================================
-
+    // Método CREATE - Cadastra ou registra informações.
     public CompromissoAcademico cadastrarCompromissoPessoal(String email, String nome, String titulo, String descricao, LocalDateTime inicio, LocalDateTime fim, String local, Categoria categoria) {
         validarDados(email, nome, titulo, inicio, fim, categoria);
 
@@ -36,10 +36,7 @@ public class AgendaAcademicaController {
         return compromisso;
     }
 
-    // ==========================================
-    // SUGESTÃO DE EVENTO ACADÊMICO
-    // ==========================================
-
+    // Método CREATE - Cadastra ou registra informações.
     public CompromissoAcademico sugerirEventoAcademico(String email, String nome, String titulo, String descricao, LocalDateTime inicio, LocalDateTime fim, String local, Categoria categoria) {
         validarDados(email, nome, titulo, inicio, fim, categoria);
 
@@ -50,11 +47,7 @@ public class AgendaAcademicaController {
         return evento;
     }
 
-    // ==========================================
-    // CONSULTAS
-    // ==========================================
-
-    // Compromissos pessoais do usuário e eventos acadêmicos aprovados.
+    // Método READ - Consulta e informa dados.
     public List<CompromissoAcademico> listarAgendaUsuario(String email) {
         List<CompromissoAcademico> resultado = new ArrayList<>();
 
@@ -82,7 +75,7 @@ public class AgendaAcademicaController {
         return resultado;
     }
 
-    // Sugestões que aguardam aprovação.
+    // Método READ - Consulta e informa dados.
     public List<CompromissoAcademico> listarSugestoesPendentes() {
         List<CompromissoAcademico> resultado = new ArrayList<>();
 
@@ -107,7 +100,7 @@ public class AgendaAcademicaController {
         return resultado;
     }
 
-    // Sugestões feitas pelo próprio usuário.
+    // Método READ - Consulta e informa dados.
     public List<CompromissoAcademico> listarMinhasSugestoes(String email) {
         List<CompromissoAcademico> resultado = new ArrayList<>();
 
@@ -132,6 +125,7 @@ public class AgendaAcademicaController {
         return resultado;
     }
 
+    // Método READ - Consulta e informa dados.
     public CompromissoAcademico buscarPorId(String id) {
         for (CompromissoAcademico c : compromissos) {
             if (c.getId().equals(id)) {
@@ -142,10 +136,7 @@ public class AgendaAcademicaController {
         return null;
     }
 
-    // ==========================================
-    // EDIÇÃO
-    // ==========================================
-
+    // Método UPDATE - Atualiza informações.
     public boolean editar(String id, String email, String titulo, String descricao, LocalDateTime inicio, LocalDateTime fim, String local, Categoria categoria) {
         CompromissoAcademico c = buscarPorId(id);
 
@@ -157,7 +148,6 @@ public class AgendaAcademicaController {
 
         c.atualizarDados(titulo, descricao, inicio, fim, local, categoria);
 
-        // Evento público editado precisa ser aprovado novamente.
         if (c.getTipo() == Tipo.EVENTO_ACADEMICO) {
             c.voltarParaPendente();
         }
@@ -165,10 +155,7 @@ public class AgendaAcademicaController {
         return true;
     }
 
-    // ==========================================
-    // APROVAÇÃO E REJEIÇÃO
-    // ==========================================
-
+    // Método CREATE - Cadastra ou registra informações.
     public boolean aprovarEvento(String id, String emailAprovador) {
         CompromissoAcademico c = buscarPorId(id);
 
@@ -186,6 +173,7 @@ public class AgendaAcademicaController {
         return true;
     }
 
+    // Método CREATE - Cadastra ou registra informações.
     public boolean rejeitarEvento(String id) {
         CompromissoAcademico c = buscarPorId(id);
 
@@ -199,11 +187,7 @@ public class AgendaAcademicaController {
         return true;
     }
 
-    // ==========================================
-    // EXCLUSÃO
-    // ==========================================
-
-    // Método utilizado para remover excluir.
+    // Método DELETE - Exclui ou remove informações.
     public boolean excluir(String id, String email) {
         CompromissoAcademico c = buscarPorId(id);
 
@@ -214,15 +198,12 @@ public class AgendaAcademicaController {
         return compromissos.remove(c);
     }
 
-    // ==========================================
-    // VALIDAÇÕES
-    // ==========================================
-
+    // Método auxiliar.
     private boolean ehCriador(CompromissoAcademico c, String email) {
         return email != null && c.getCriadorEmail().equalsIgnoreCase(email);
     }
 
-    // Método utilizado para verificar validar dados.
+    // Método auxiliar.
     private void validarDados(String email, String nome, String titulo, LocalDateTime inicio, LocalDateTime fim, Categoria categoria) {
         if (email == null || email.isBlank() || nome == null || nome.isBlank() || titulo == null || titulo.isBlank() || inicio == null || categoria == null) {
             throw new IllegalArgumentException("Preencha os campos obrigatórios.");
