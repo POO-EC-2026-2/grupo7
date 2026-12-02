@@ -4,15 +4,15 @@ import Model.Campus;
 
 import java.util.ArrayList;
 
+// Classe de controle dos campi cadastrados no CampusHub.
 public class CampusController {
-    // Lista de campi cadastrados
+    // Atributos.
     private ArrayList<Campus> campi;
 
-    // Instância única
     // Compartilha a lista de campi entre as telas que usam o mapa.
     private static CampusController instancia;
 
-    // Construtor privado
+    // Construtor.
     private CampusController() {
         campi = new ArrayList<>();
 
@@ -28,7 +28,7 @@ public class CampusController {
         campi.add(campusUFG);
     }
 
-    // Retorna a instância do controlador
+    // Método READ - Consulta e informa dados.
     public static CampusController getInstancia() {
         if (instancia == null) {
             instancia = new CampusController();
@@ -37,7 +37,7 @@ public class CampusController {
         return instancia;
     }
 
-    // CREATE - Cadastrar campus
+    // Método CREATE - Cadastra ou registra informações.
     public boolean cadastrarCampus(Campus campus) {
         if (campus == null) {
             return false;
@@ -52,12 +52,12 @@ public class CampusController {
         return true;
     }
 
-    // READ - Listar todos os campi
+    // Método READ - Consulta e informa dados.
     public ArrayList<Campus> listarCampi() {
         return new ArrayList<>(campi);
     }
 
-    // READ - Buscar campus pelo ID
+    // Método READ - Consulta e informa dados.
     public Campus buscarCampusPorId(String id) {
         if (id == null) {
             return null;
@@ -72,7 +72,7 @@ public class CampusController {
         return null;
     }
 
-    // READ - Listar campi de uma universidade
+    // Método READ - Consulta e informa dados.
     public ArrayList<Campus> listarCampiDaUniversidade(String universidade) {
         ArrayList<Campus> resultado = new ArrayList<>();
 
@@ -89,7 +89,7 @@ public class CampusController {
         return resultado;
     }
 
-    // UPDATE - Atualizar campus
+    // Método UPDATE - Atualiza informações.
     public boolean atualizarCampus(String id, Campus novosDados) {
         Campus campus = buscarCampusPorId(id);
 
@@ -105,7 +105,7 @@ public class CampusController {
         return true;
     }
 
-    // DELETE - Excluir campus
+    // Método DELETE - Exclui ou remove informações.
     public boolean excluirCampus(String id) {
         Campus campus = buscarCampusPorId(id);
 
@@ -118,7 +118,7 @@ public class CampusController {
         return false;
     }
 
-    // READ - Listar universidades cadastradas no CampusHub
+    // Método READ - Consulta e informa dados.
     public ArrayList<String> listarUniversidades() {
         return TelaLoginController.getUsuarioController().listarUniversidades();
     }
