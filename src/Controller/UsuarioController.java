@@ -1,60 +1,140 @@
 package Controller;
 
-import Model.AtividadeAcademica;
+import Model.Usuario;
+import Model.UsuarioDAO;
+
+import java.sql.SQLException;
 import java.util.ArrayList;
 
-// Classe de controle das atividades.
-public class AtividadeAcademicaController {
+// Classe das ações de usuário e solicitações ao DAO do acesso aos dados.
+public class UsuarioController {
     // Atributos.
-    private ArrayList<AtividadeAcademica> atividades;
+    private final UsuarioDAO usuarioDAO;
 
     // Construtor.
-    public AtividadeAcademicaController() {
-        atividades = new ArrayList<>();
+    public UsuarioController() {
+        usuarioDAO = new UsuarioDAO();
     }
 
-    // Método CREATE - Cadastrar atividades.
-    public void cadastrarAtividade(AtividadeAcademica atividade) {
-        atividades.add(atividade);
+    // Métodos CREATE - Cadastra usuários.
+    public void cadastrarUsuario(Usuario usuario) {
+        try {
+            usuarioDAO.salvar(usuario);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao cadastrar usuário no banco de dados.", e);
+        }
     }
 
-    // Métodos READ - Informar atividades.
-    public ArrayList<AtividadeAcademica> listarAtividades() {
-        return new ArrayList<>(atividades);
+    public boolean cadastrarUsuarioSeguro(Usuario usuario) {
+        if (usuario == null || usuario.getEmail() == null || usuario.getEmail().trim().isEmpty()) {
+            return false;
+        }
+
+        if (usuario.getSenha() == null || usuario.getSenha().isEmpty()) {
+            return false;
+        }
+
+        try {
+            usuarioDAO.salvar(usuario);
+            return true;
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 19) {
+                return false;
+            }
+
+            throw new IllegalStateException("Erro ao cadastrar usuário.", e);
+        }
     }
 
-    public AtividadeAcademica buscarAtividade(String tipo) {
-        for (AtividadeAcademica atividade : atividades) {
-            if (atividade.getTipo().equalsIgnoreCase(tipo)) {
-                return atividade;
+    // Métodos READ - Informa usuários.
+    public ArrayList<Usuario> listarUsuarios() {
+        try {
+            return usuarioDAO.listarTodos();
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao listar usuários.", e);
+        }
+    }
+
+    public Usuario buscarUsuario(String nome) {
+        if (nome == null) {
+            return null;
+        }
+
+        for (Usuario usuario : listarUsuarios()) {
+            if (usuario.getNome() != null && usuario.getNome().equalsIgnoreCase(nome.trim())) {
+                return usuario;
             }
         }
 
         return null;
     }
 
-    // Método UPDATE - Atualizar atividades.
-    public boolean atualizarAtividade(String tipo, String novoTipo, String novaDescricao) {
-        AtividadeAcademica atividade = buscarAtividade(tipo);
-
-        if (atividade != null) {
-            atividade.setTipo(novoTipo);
-            atividade.setDescricao(novaDescricao);
-            return true;
+    public Usuario buscarUsuarioPorEmail(String email) {
+        try {
+            return usuarioDAO.buscarPorEmail(email);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao buscar usuário por e-mail.", e);
         }
-
-        return false;
     }
 
-    // Método DELETE - Excluir atividades.
-    public boolean excluirAtividade(String tipo) {
-        AtividadeAcademica atividade = buscarAtividade(tipo);
+    // Métodos READ - Informa universidades.
+    public ArrayList<String> listarUniversidades() {
+        try {
+            return usuarioDAO.listarUniversidades();
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao listar universidades.", e);
+        }
+    }
 
-        if (atividade != null) {
-            atividades.remove(atividade);
-            return true;
+    // Método utilizado para autenticar usuários.
+    public Usuario autenticarUsuario(String email, String senha) {
+        try {
+            return usuarioDAO.autenticar(email, senha);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao autenticar usuário.", e);
+        }
+    }
+
+    // Métodos UPDATE - Atualiza usuários.
+    public boolean atualizarUsuario(String nome, String novoNome, String novaUniversidade, String novoCurso) {
+        Usuario usuario = buscarUsuario(nome);
+
+        if (usuario == null) {
+            return false;
         }
 
-        return false;
+        try {
+            return usuarioDAO.atualizar(usuario.getEmail(), novoNome, novaUniversidade, novoCurso);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao atualizar usuário.", e);
+        }
+    }
+
+    public boolean atualizarPerfil(String emailAtual, Usuario usuario) {
+        try {
+            return usuarioDAO.atualizarPerfil(emailAtual, usuario);
+        } catch (SQLException e) {
+            // E-mail já pertencente a outro usuário.
+            if (e.getErrorCode() == 19) {
+                return false;
+            }
+
+            throw new IllegalStateException("Erro ao atualizar perfil.", e);
+        }
+    }
+
+    // Método DELETE - Exclui usuários.
+    public boolean excluirUsuario(String nome) {
+        Usuario usuario = buscarUsuario(nome);
+
+        if (usuario == null) {
+            return false;
+        }
+
+        try {
+            return usuarioDAO.excluir(usuario.getEmail());
+        } catch (SQLException e) {
+            throw new IllegalStateException("Erro ao excluir usuário.", e);
+        }
     }
 }
