@@ -9,14 +9,12 @@ public class CampusController {
     // Atributos.
     private ArrayList<Campus> campi;
 
-    // Compartilha a lista de campi entre as telas que usam o mapa.
     private static CampusController instancia;
 
     // Construtor.
     private CampusController() {
         campi = new ArrayList<>();
 
-        // Cadastro inicial da UFG - Campus Samambaia
         Campus campusUFG = new Campus(
             "ufg-samambaia",
             "Universidade Federal de Goiás",
