@@ -14,10 +14,8 @@ public class MissaoController {
     // Atributos.
     private ArrayList<Missao> missoes;
 
-    // Para cada email, guarda um conjunto de ids de missões concluídas.
     private Map<String, Set<String>> progressoUsuarios;
 
-    // Mantém o progresso durante a execução e permite consultá-lo em outras telas.
     private static MissaoController instancia;
 
     // Construtor.
