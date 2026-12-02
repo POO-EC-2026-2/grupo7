@@ -1,0 +1,94 @@
+package Controller;
+
+import Model.Equipe;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+public class EquipeController {
+    // Compartilha os dados em memória entre as telas durante a execução.
+    private static final EquipeController instancia = new EquipeController();
+
+    private final ArrayList<Equipe> equipes;
+
+    private EquipeController() {
+        equipes = new ArrayList<>();
+        carregarDadosDemonstrativos();
+    }
+
+    public static EquipeController getInstancia() {
+        return instancia;
+    }
+
+    // Dados demonstrativos.
+    private void carregarDadosDemonstrativos() {
+        equipes.add(new Equipe(
+                "Equipe de Futsal",
+                "Futsal",
+                "Equipe universitária de futsal da Atlética.",
+                true,
+                "Consulte a Atlética para informações sobre a próxima seletiva."
+        ));
+
+        equipes.add(new Equipe(
+                "Equipe de Voleibol",
+                "Voleibol",
+                "Equipe universitária de voleibol.",
+                true,
+                "Consulte a Atlética para informações sobre a próxima seletiva."
+        ));
+
+        equipes.add(new Equipe(
+                "Equipe de Basquetebol",
+                "Basquetebol",
+                "Equipe universitária de basquetebol.",
+                false,
+                "Não há seletiva cadastrada no momento."
+        ));
+
+        equipes.add(new Equipe(
+                "Equipe de Handebol",
+                "Handebol",
+                "Equipe universitária de handebol.",
+                false,
+                "Não há seletiva cadastrada no momento."
+        ));
+
+        equipes.add(new Equipe(
+                "Equipe de Atletismo",
+                "Atletismo",
+                "Equipe voltada às modalidades de atletismo.",
+                true,
+                "Consulte a Atlética para informações sobre a próxima seletiva."
+        ));
+    }
+
+    public List<Equipe> listarTodas() {
+        return new ArrayList<>(equipes);
+    }
+
+    public List<Equipe> filtrar(String pesquisa, String filtroSeletiva) {
+        String termo = pesquisa == null ? "" : pesquisa.trim().toLowerCase(Locale.ROOT);
+        List<Equipe> resultado = new ArrayList<>();
+
+        for (Equipe equipe : equipes) {
+            boolean correspondePesquisa = equipe.getNome().toLowerCase(Locale.ROOT).contains(termo)
+                    || equipe.getModalidade().toLowerCase(Locale.ROOT).contains(termo)
+                    || equipe.getDescricao().toLowerCase(Locale.ROOT).contains(termo);
+            boolean correspondeFiltro = true;
+
+            if ("Com seletiva".equals(filtroSeletiva)) {
+                correspondeFiltro = equipe.isPossuiSeletiva();
+            } else if ("Sem seletiva".equals(filtroSeletiva)) {
+                correspondeFiltro = !equipe.isPossuiSeletiva();
+            }
+
+            if (correspondePesquisa && correspondeFiltro) {
+                resultado.add(equipe);
+            }
+        }
+
+        return resultado;
+    }
+}
