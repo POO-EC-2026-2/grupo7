@@ -3,24 +3,26 @@ package Controller;
 import Model.AtividadeAcademica;
 import java.util.ArrayList;
 
+// Classe de controle das atividades.
 public class AtividadeAcademicaController {
+    // Atributos.
     private ArrayList<AtividadeAcademica> atividades;
 
+    // Construtor.
     public AtividadeAcademicaController() {
         atividades = new ArrayList<>();
     }
 
-    // CREATE - Cadastrar atividade
+    // Método CREATE - Cadastrar atividades.
     public void cadastrarAtividade(AtividadeAcademica atividade) {
         atividades.add(atividade);
     }
 
-    // READ - Listar atividades
+    // Métodos READ - Informar atividades.
     public ArrayList<AtividadeAcademica> listarAtividades() {
         return new ArrayList<>(atividades);
     }
 
-    // READ - Buscar atividade pelo tipo
     public AtividadeAcademica buscarAtividade(String tipo) {
         for (AtividadeAcademica atividade : atividades) {
             if (atividade.getTipo().equalsIgnoreCase(tipo)) {
@@ -31,7 +33,7 @@ public class AtividadeAcademicaController {
         return null;
     }
 
-    // UPDATE - Atualizar atividade
+    // Método UPDATE - Atualizar atividades.
     public boolean atualizarAtividade(String tipo, String novoTipo, String novaDescricao) {
         AtividadeAcademica atividade = buscarAtividade(tipo);
 
@@ -44,7 +46,7 @@ public class AtividadeAcademicaController {
         return false;
     }
 
-    // DELETE - Excluir atividade
+    // Método DELETE - Excluir atividades.
     public boolean excluirAtividade(String tipo) {
         AtividadeAcademica atividade = buscarAtividade(tipo);
 
