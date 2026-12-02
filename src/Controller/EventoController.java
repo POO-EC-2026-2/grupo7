@@ -1,21 +1,22 @@
 package Controller;
 
-
 import Model.Evento;
 import Model.Usuario;
 import Model.EventoDAO;
 
 import java.util.ArrayList;
 
-/** Aplica as regras de cadastro e participação em eventos. */
+// Classe das regras de cadastro e participação em eventos.
 public class EventoController {
+    // Atributos.
     private final EventoDAO eventoDAO;
 
+    // Construtor.
     public EventoController() {
         eventoDAO = new EventoDAO();
     }
 
-    // CREATE: cadastrar evento
+    // Método CREATE - Cadastra eventos.
     public boolean cadastrarEvento(Evento evento) {
         if (evento == null) {
             return false;
@@ -24,12 +25,11 @@ public class EventoController {
         return eventoDAO.salvar(evento);
     }
 
-    // READ: listar todos os eventos
+    // Métodos READ - Informa eventos.
     public ArrayList<Evento> listarEventos() {
         return eventoDAO.listarTodos();
     }
 
-    // READ: buscar evento pelo ID
     public Evento buscarEventoPorId(String id) {
         if (id == null) {
             return null;
@@ -38,7 +38,7 @@ public class EventoController {
         return eventoDAO.buscarPorId(id);
     }
 
-    // UPDATE: atualizar evento
+    // Método UPDATE - Atualiza eventos.
     public boolean atualizarEvento(String id, Evento novosDados) {
         if (id == null || novosDados == null) {
             return false;
@@ -59,7 +59,7 @@ public class EventoController {
         return eventoDAO.atualizar(evento);
     }
 
-    // DELETE: excluir evento
+    // Método DELETE - Exclui eventos.
     public boolean excluirEvento(String id) {
         if (id == null) {
             return false;
@@ -68,7 +68,7 @@ public class EventoController {
         return eventoDAO.excluir(id);
     }
 
-    // Inscrever usuário em evento
+    // Método CREATE - Inscreve usuário em um evento.
     public boolean participarEvento(String id, Usuario usuario) {
         if (id == null || usuario == null) {
             return false;
@@ -85,7 +85,7 @@ public class EventoController {
         return eventoDAO.adicionarParticipante(id, usuario);
     }
 
-    // Remover inscrição
+    // Método DELETE - Remove inscrição de usuário de um evento.
     public boolean sairEvento(String id, Usuario usuario) {
         if (id == null || usuario == null) {
             return false;
