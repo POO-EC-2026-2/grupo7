@@ -3,12 +3,15 @@ package Model;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+// Classe responsável por representar compromissos pessoais e eventos acadêmicos.
 public class CompromissoAcademico {
+    // Tipos de compromisso disponíveis.
     public enum Tipo {
         PESSOAL,
         EVENTO_ACADEMICO
     }
 
+    // Status disponíveis para o compromisso.
     public enum Status {
         NAO_APLICAVEL,
         PENDENTE,
@@ -16,6 +19,7 @@ public class CompromissoAcademico {
         REJEITADO
     }
 
+    // Categorias de compromisso disponíveis.
     public enum Categoria {
         PROVA,
         TRABALHO,
@@ -29,6 +33,7 @@ public class CompromissoAcademico {
         OUTRO
     }
 
+    // Atributos da classe.
     private final String id;
     private final String criadorEmail;
     private final String criadorNome;
@@ -45,6 +50,7 @@ public class CompromissoAcademico {
     private String aprovadorEmail;
     private LocalDateTime dataAtualizacao;
 
+    // Construtor com as informações necessárias para criar um compromisso acadêmico.
     public CompromissoAcademico(String criadorEmail, String criadorNome, Tipo tipo, String titulo, String descricao, LocalDateTime inicio, LocalDateTime fim, String local, Categoria categoria) {
         this.id = UUID.randomUUID().toString();
 
@@ -69,64 +75,77 @@ public class CompromissoAcademico {
         }
     }
 
-    // Métodos Getters
+    // Getter do id.
     public String getId() {
         return id;
     }
 
+    // Getter do email do criador.
     public String getCriadorEmail() {
         return criadorEmail;
     }
 
+    // Getter do nome do criador.
     public String getCriadorNome() {
         return criadorNome;
     }
 
+    // Getter do tipo.
     public Tipo getTipo() {
         return tipo;
     }
 
+    // Getter do título.
     public String getTitulo() {
         return titulo;
     }
 
+    // Getter da descrição.
     public String getDescricao() {
         return descricao;
     }
 
+    // Getter da data e horário de início.
     public LocalDateTime getInicio() {
         return inicio;
     }
 
+    // Getter da data e horário de término.
     public LocalDateTime getFim() {
         return fim;
     }
 
+    // Getter do local.
     public String getLocal() {
         return local;
     }
 
+    // Getter da categoria.
     public Categoria getCategoria() {
         return categoria;
     }
 
+    // Getter do status.
     public Status getStatus() {
         return status;
     }
 
+    // Getter do email do aprovador.
     public String getAprovadorEmail() {
         return aprovadorEmail;
     }
 
+    // Getter da data de criação.
     public LocalDateTime getDataCriacao() {
         return dataCriacao;
     }
 
+    // Getter da data de atualização.
     public LocalDateTime getDataAtualizacao() {
         return dataAtualizacao;
     }
 
-    // Métodos
+    // Método utilizado para atualizar as informações do compromisso.
     public void atualizarDados(String titulo, String descricao, LocalDateTime inicio, LocalDateTime fim, String local, Categoria categoria) {
         this.titulo = titulo;
         this.descricao = descricao;
@@ -138,18 +157,21 @@ public class CompromissoAcademico {
         this.dataAtualizacao = LocalDateTime.now();
     }
 
+    // Método utilizado para aprovar o compromisso acadêmico e registrar o responsável pela aprovação.
     public void aprovar(String aprovadorEmail) {
         this.status = Status.APROVADO;
         this.aprovadorEmail = aprovadorEmail;
         this.dataAtualizacao = LocalDateTime.now();
     }
 
+    // Método utilizado para rejeitar o compromisso acadêmico.
     public void rejeitar() {
         this.status = Status.REJEITADO;
         this.aprovadorEmail = null;
         this.dataAtualizacao = LocalDateTime.now();
     }
 
+    // Método utilizado para retornar o compromisso acadêmico ao status pendente.
     public void voltarParaPendente() {
         if (tipo == Tipo.EVENTO_ACADEMICO) {
             this.status = Status.PENDENTE;
