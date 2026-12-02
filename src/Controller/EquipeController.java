@@ -6,22 +6,25 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+// Classe de controle das equipes esportivas da Atlética.
 public class EquipeController {
-    // Compartilha os dados em memória entre as telas durante a execução.
+    // Atributos.
     private static final EquipeController instancia = new EquipeController();
 
     private final ArrayList<Equipe> equipes;
 
+    // Construtor.
     private EquipeController() {
         equipes = new ArrayList<>();
         carregarDadosDemonstrativos();
     }
 
+    // Método READ - Consulta e informa dados.
     public static EquipeController getInstancia() {
         return instancia;
     }
 
-    // Dados demonstrativos.
+    // Método auxiliar.
     private void carregarDadosDemonstrativos() {
         equipes.add(new Equipe(
                 "Equipe de Futsal",
@@ -64,10 +67,12 @@ public class EquipeController {
         ));
     }
 
+    // Método READ - Consulta e informa dados.
     public List<Equipe> listarTodas() {
         return new ArrayList<>(equipes);
     }
 
+    // Método READ - Consulta e informa dados.
     public List<Equipe> filtrar(String pesquisa, String filtroSeletiva) {
         String termo = pesquisa == null ? "" : pesquisa.trim().toLowerCase(Locale.ROOT);
         List<Equipe> resultado = new ArrayList<>();
