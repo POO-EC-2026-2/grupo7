@@ -9,18 +9,18 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+// Classe de controle das missões e do progresso dos usuários.
 public class MissaoController {
+    // Atributos.
     private ArrayList<Missao> missoes;
 
-    // Guarda as missões concluídas por cada usuário.
-    // A chave é o e-mail do usuário.
-    // Para cada e-mail, guarda um conjunto de IDs de missões concluídas.
+    // Para cada email, guarda um conjunto de ids de missões concluídas.
     private Map<String, Set<String>> progressoUsuarios;
 
     // Mantém o progresso durante a execução e permite consultá-lo em outras telas.
     private static MissaoController instancia;
 
-    // Construtor privado
+    // Construtor.
     private MissaoController() {
         missoes = new ArrayList<>();
         progressoUsuarios = new HashMap<>();
@@ -28,7 +28,7 @@ public class MissaoController {
         cadastrarMissoesIniciais();
     }
 
-    // Singleton
+    // Método READ - Consulta e informa dados.
     public static MissaoController getInstancia() {
         if (instancia == null) {
             instancia = new MissaoController();
@@ -37,7 +37,7 @@ public class MissaoController {
         return instancia;
     }
 
-    // Cadastro das missões iniciais
+    // Método CREATE - Cadastra ou registra informações.
     private void cadastrarMissoesIniciais() {
         missoes.add(new Missao(
             "missao-001",
@@ -76,7 +76,7 @@ public class MissaoController {
         ));
     }
 
-    // Cadastro
+    // Método CREATE - Cadastra ou registra informações.
     public boolean cadastrarMissao(Missao missao) {
         if (missao == null || buscarMissaoPorId(missao.getId()) != null) {
             return false;
@@ -87,12 +87,12 @@ public class MissaoController {
         return true;
     }
 
-    // Listagem
+    // Método READ - Consulta e informa dados.
     public ArrayList<Missao> listarMissoes() {
         return new ArrayList<>(missoes);
     }
 
-    // Listagem por campus
+    // Método READ - Consulta e informa dados.
     public ArrayList<Missao> listarMissoesDoCampus(String campusId) {
         ArrayList<Missao> resultado = new ArrayList<>();
 
@@ -105,7 +105,7 @@ public class MissaoController {
         return resultado;
     }
 
-    // Busca por ID
+    // Método READ - Consulta e informa dados.
     public Missao buscarMissaoPorId(String id) {
         for (Missao missao : missoes) {
             if (missao.getId().equals(id)) {
@@ -116,7 +116,7 @@ public class MissaoController {
         return null;
     }
 
-    // Conclusão de missão
+    // Método CREATE - Cadastra ou registra informações.
     public boolean concluirMissao(Usuario usuario, String missaoId) {
         if (usuario == null || missaoId == null || buscarMissaoPorId(missaoId) == null) {
             return false;
@@ -139,7 +139,7 @@ public class MissaoController {
         return concluidas.add(missaoId);
     }
 
-    // Verificação de missão concluída
+    // Método READ - Consulta e informa dados.
     public boolean missaoFoiConcluida(Usuario usuario, String missaoId) {
         if (usuario == null || usuario.getEmail() == null) {
             return false;
@@ -152,7 +152,7 @@ public class MissaoController {
         return concluidas != null && concluidas.contains(missaoId);
     }
 
-    // Cálculo de pontos
+    // Método READ - Consulta e informa dados.
     public int calcularPontos(Usuario usuario) {
         if (usuario == null || usuario.getEmail() == null) {
             return 0;
@@ -169,7 +169,7 @@ public class MissaoController {
         return total;
     }
 
-    // Contagem de missões concluídas
+    // Método READ - Consulta e informa dados.
     public int contarMissoesConcluidas(Usuario usuario) {
         if (usuario == null || usuario.getEmail() == null) {
             return 0;
