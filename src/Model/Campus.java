@@ -1,18 +1,17 @@
 package Model;
 
+// Classe responsável por representar um campus universitário e suas informações.
 public class Campus {
-    // Identificação do campus
+    // Atributos da classe.
     private String id;
 
-    // Informações do campus
     private String universidade;
     private String nome;
     private String descricao;
 
-    // Caminho da imagem do mapa do campus
     private String caminhoImagem;
 
-    // Construtor com as informações do campus
+    // Construtor com as informações necessárias para criar um campus.
     public Campus(String id, String universidade, String nome, String descricao, String caminhoImagem) {
         this.id = id;
         this.universidade = universidade;
@@ -21,46 +20,52 @@ public class Campus {
         this.caminhoImagem = caminhoImagem;
     }
 
+    // Getter do id.
     public String getId() {
         return id;
     }
 
+    // Getter da universidade.
     public String getUniversidade() {
         return universidade;
     }
 
+    // Getter do nome.
     public String getNome() {
         return nome;
     }
 
+    // Getter da descrição.
     public String getDescricao() {
         return descricao;
     }
 
+    // Getter do caminho da imagem.
     public String getCaminhoImagem() {
         return caminhoImagem;
     }
 
+    // Setter do id.
     public void setId(String id) {
         this.id = id;
     }
 
-    // Método utilizado para atualizar universidade.
+    // Setter da universidade.
     public void setUniversidade(String universidade) {
         this.universidade = universidade;
     }
 
-    // Método utilizado para atualizar nome.
+    // Setter do nome.
     public void setNome(String nome) {
         this.nome = nome;
     }
 
-    // Método utilizado para atualizar descricao.
+    // Setter da descrição.
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 
-    // Método utilizado para atualizar caminho imagem.
+    // Setter do caminho da imagem.
     public void setCaminhoImagem(String caminhoImagem) {
         this.caminhoImagem = caminhoImagem;
     }
