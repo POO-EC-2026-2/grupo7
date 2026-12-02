@@ -6,22 +6,25 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+// Classe de controle das notícias da Atlética.
 public class NoticiaAtleticaController {
-    // Compartilha os dados em memória entre as telas durante a execução.
+    // Atributos.
     private static final NoticiaAtleticaController instancia = new NoticiaAtleticaController();
 
     private final ArrayList<NoticiaAtletica> noticias;
 
+    // Construtor.
     private NoticiaAtleticaController() {
         noticias = new ArrayList<>();
         carregarDadosDemonstrativos();
     }
 
+    // Método READ - Consulta e informa dados.
     public static NoticiaAtleticaController getInstancia() {
         return instancia;
     }
 
-    // Notícias demonstrativas
+    // Método auxiliar.
     private void carregarDadosDemonstrativos() {
         noticias.add(new NoticiaAtletica(
                 "Bem-vindos à Atlética!",
@@ -63,10 +66,12 @@ public class NoticiaAtleticaController {
         ));
     }
 
+    // Método READ - Consulta e informa dados.
     public List<NoticiaAtletica> listarTodas() {
         return new ArrayList<>(noticias);
     }
 
+    // Método READ - Consulta e informa dados.
     public List<NoticiaAtletica> filtrar(String pesquisa, String categoria) {
         String termo = pesquisa == null ? "" : pesquisa.trim().toLowerCase(Locale.ROOT);
         List<NoticiaAtletica> resultado = new ArrayList<>();
