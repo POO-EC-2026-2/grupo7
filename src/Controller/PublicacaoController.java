@@ -1,21 +1,22 @@
 package Controller;
 
-
 import Model.Publicacao;
 import Model.PublicacaoDAO;
 
 import java.sql.SQLException;
 import java.util.List;
 
-/** Aplica as regras de criação, edição e exclusão de publicações. */
+// Classe de controle das publicações e das operações de acesso aos dados.
 public class PublicacaoController {
+    // Atributos.
     private final PublicacaoDAO publicacaoDAO;
 
+    // Construtor.
     public PublicacaoController() {
         publicacaoDAO = new PublicacaoDAO();
     }
 
-    // Cadastrar publicação
+    // Método CREATE - Cadastra ou registra informações.
     public Publicacao cadastrar(String autorEmail, String autorNome, String titulo, String conteudo) {
         Publicacao publicacao = new Publicacao(autorEmail, autorNome, titulo, conteudo);
 
@@ -27,7 +28,7 @@ public class PublicacaoController {
         }
     }
 
-    // Listar publicações da mais recente para a mais antiga
+    // Método READ - Consulta e informa dados.
     public List<Publicacao> listarTodas() {
         try {
             return publicacaoDAO.listarTodas();
@@ -36,7 +37,7 @@ public class PublicacaoController {
         }
     }
 
-    // Buscar publicação pelo ID
+    // Método READ - Consulta e informa dados.
     public Publicacao buscarPorId(String id) {
         try {
             return publicacaoDAO.buscarPorId(id);
@@ -45,7 +46,7 @@ public class PublicacaoController {
         }
     }
 
-    // Editar publicação
+    // Método UPDATE - Atualiza informações.
     public boolean editar(String id, String autorEmail, String novoTitulo, String novoConteudo) {
         Publicacao publicacao = buscarPorId(id);
 
@@ -63,7 +64,7 @@ public class PublicacaoController {
         }
     }
 
-    // Excluir publicação
+    // Método DELETE - Exclui ou remove informações.
     public boolean excluir(String id, String autorEmail) {
         Publicacao publicacao = buscarPorId(id);
 
