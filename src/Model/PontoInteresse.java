@@ -1,21 +1,20 @@
 package Model;
 
+// Classe responsável por representar um ponto de interesse localizado em um campus.
 public class PontoInteresse {
-    // Identificação do ponto de interesse
+    // Atributos da classe.
     private String id;
     private String campusId;
 
-    // Informações do local
     private String nome;
     private String descricao;
     private String categoria;
     private String icone;
 
-    // Posição do marcador no mapa (valores de 0.0 a 1.0)
     private double posX;
     private double posY;
 
-    // Construtor com todas as informações do ponto de interesse
+    // Construtor com as informações necessárias para criar um ponto de interesse.
     public PontoInteresse(String id, String campusId, String nome, String descricao, String categoria, String icone, double posX, double posY) {
         this.id = id;
         this.campusId = campusId;
@@ -27,73 +26,82 @@ public class PontoInteresse {
         this.posY = posY;
     }
 
+    // Getter do id.
     public String getId() {
         return id;
     }
 
+    // Getter do id do campus.
     public String getCampusId() {
         return campusId;
     }
 
+    // Getter do nome.
     public String getNome() {
         return nome;
     }
 
+    // Getter da descrição.
     public String getDescricao() {
         return descricao;
     }
 
+    // Getter da categoria.
     public String getCategoria() {
         return categoria;
     }
 
+    // Getter do ícone.
     public String getIcone() {
         return icone;
     }
 
+    // Getter da posição X.
     public double getPosX() {
         return posX;
     }
 
+    // Getter da posição Y.
     public double getPosY() {
         return posY;
     }
 
+    // Setter do id.
     public void setId(String id) {
         this.id = id;
     }
 
-    // Método utilizado para atualizar campus id.
+    // Setter do id do campus.
     public void setCampusId(String campusId) {
         this.campusId = campusId;
     }
 
-    // Método utilizado para atualizar nome.
+    // Setter do nome.
     public void setNome(String nome) {
         this.nome = nome;
     }
 
-    // Método utilizado para atualizar descricao.
+    // Setter da descrição.
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 
-    // Método utilizado para atualizar categoria.
+    // Setter da categoria.
     public void setCategoria(String categoria) {
         this.categoria = categoria;
     }
 
-    // Método utilizado para atualizar icone.
+    // Setter do ícone.
     public void setIcone(String icone) {
         this.icone = icone;
     }
 
-    // Método utilizado para atualizar pos x.
+    // Setter da posição X.
     public void setPosX(double posX) {
         this.posX = posX;
     }
 
-    // Método utilizado para atualizar pos y.
+    // Setter da posição Y.
     public void setPosY(double posY) {
         this.posY = posY;
     }
