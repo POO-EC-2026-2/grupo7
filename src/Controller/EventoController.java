@@ -68,7 +68,7 @@ public class EventoController {
         return eventoDAO.excluir(id);
     }
 
-    // Método CREATE - Inscrever usuário de um evento.
+    // Método CREATE - Inscreve usuário em um evento.
     public boolean participarEvento(String id, Usuario usuario) {
         if (id == null || usuario == null) {
             return false;
@@ -85,7 +85,7 @@ public class EventoController {
         return eventoDAO.adicionarParticipante(id, usuario);
     }
 
-    // Método DELETE - Remover inscrição do usuário de um evento.
+    // Método DELETE - Remove inscrição de usuário de um evento.
     public boolean sairEvento(String id, Usuario usuario) {
         if (id == null || usuario == null) {
             return false;
