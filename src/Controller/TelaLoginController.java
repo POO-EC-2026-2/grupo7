@@ -60,7 +60,6 @@ public class TelaLoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(caminho));
             Parent tela = loader.load();
             Stage stage = (Stage) campoEmail.getScene().getWindow();
-
             stage.setScene(new Scene(tela, 390, 844));
             stage.setTitle(titulo);
             stage.show();
