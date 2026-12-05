@@ -291,15 +291,11 @@ public class TelaPerfilController {
     private void navegarPara(String caminho, String titulo) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(caminho));
-
             Parent root = loader.load();
-
             Stage stage = (Stage) navInicio.getScene().getWindow();
-
             stage.setTitle(titulo);
             stage.setScene(new Scene(root, 390, 844));
             stage.show();
-
         } catch (IOException e) {
             mostrarErro("Não foi possível abrir a tela: " + titulo);
             e.printStackTrace();
