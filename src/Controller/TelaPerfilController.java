@@ -51,6 +51,7 @@ public class TelaPerfilController {
 
     private Usuario usuarioLogado;
 
+    // Inicialização.
     @FXML public void initialize() {
         usuarioLogado = TelaLoginController.getUsuarioLogado();
 
