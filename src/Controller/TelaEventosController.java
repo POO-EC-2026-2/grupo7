@@ -393,20 +393,13 @@ public class TelaEventosController {
     private void navegarPara(String caminho, String titulo) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(caminho));
-
             Parent tela = loader.load();
-
             Stage stage = (Stage) navInicio.getScene().getWindow();
-
             stage.setScene(new Scene(tela, 390, 844));
-
             stage.setTitle(titulo);
-
             stage.show();
-
         } catch (Exception e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Erro de navegação", "Não foi possível abrir a tela: " + e.getMessage());
-
             e.printStackTrace();
         }
     }
