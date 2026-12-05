@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane
+    xmlns="http://javafx.com/javafx/23.0.1"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Controller.TelaMateriaisController"
+    prefWidth="390.0"
+    prefHeight="844.0"
+    style="-fx-background-color: #F4F6FA;">
+
+    <top>
+        <VBox spacing="8"
+              style="-fx-background-color: #243B64;">
+
+            <padding>
+                <Insets top="18" right="18" bottom="18" left="18"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="&#x2190;"
+        onAction="#voltarAcademico"
+        minWidth="40"
+        prefWidth="40"
+        minHeight="40"
+        style="-fx-background-color: transparent;
+               -fx-text-fill: white;
+               -fx-font-family: 'System';
+               -fx-font-size: 24px;
+               -fx-font-weight: bold;
+               -fx-padding: 0;
+               -fx-cursor: hand;"/>
+
+                <VBox spacing="2">
+                    <Label text="Materiais de estudo"
+                           style="-fx-text-fill: white;
+                                  -fx-font-size: 21px;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label text="Compartilhe conhecimentos e encontre conteúdos para estudar"
+                           wrapText="true"
+                           style="-fx-text-fill: #DCE6F5;
+                                  -fx-font-size: 12px;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background: #F4F6FA;
+                           -fx-background-color: #F4F6FA;">
+
+            <content>
+                <VBox spacing="18">
+                    <padding>
+                        <Insets top="16" right="16" bottom="16" left="16"/>
+                    </padding>
+
+                    <!-- PESQUISA E FILTROS -->
+
+                    <VBox spacing="12"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 15;">
+
+                        <Label text="Encontre um material"
+                               style="-fx-font-size: 17px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #243B64;"/>
+
+                        <TextField fx:id="campoBusca"
+                                   promptText="Pesquisar por título ou disciplina..."
+                                   onKeyReleased="#pesquisarMateriais"
+                                   maxWidth="Infinity"/>
+
+                        <ComboBox fx:id="filtroTipo"
+                                  promptText="Todos os tipos"
+                                  onAction="#pesquisarMateriais"
+                                  maxWidth="Infinity"/>
+
+                        <TextField fx:id="filtroDisciplina"
+                                   promptText="Filtrar por disciplina"
+                                   onKeyReleased="#pesquisarMateriais"
+                                   maxWidth="Infinity"/>
+                    </VBox>
+
+                    <!-- FORMULÁRIO -->
+
+                    <VBox spacing="12"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 15;">
+
+                        <Label text="Compartilhar material"
+                               style="-fx-font-size: 17px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #243B64;"/>
+
+                        <Label text="Título"
+                               style="-fx-text-fill: #243B64;"/>
+
+                        <TextField fx:id="campoTitulo"
+                                   promptText="Ex.: Resumo de Cálculo I"
+                                   maxWidth="Infinity"/>
+
+                        <Label text="Disciplina"
+                               style="-fx-text-fill: #243B64;"/>
+
+                        <TextField fx:id="campoDisciplina"
+                                   promptText="Ex.: Matemática"
+                                   maxWidth="Infinity"/>
+
+                        <Label text="Tipo de material"
+                               style="-fx-text-fill: #243B64;"/>
+
+                        <ComboBox fx:id="campoTipoMaterial"
+                                  promptText="Selecione o tipo"
+                                  maxWidth="Infinity"/>
+
+                        <Label text="Descrição"
+                               style="-fx-text-fill: #243B64;"/>
+
+                        <TextArea fx:id="campoDescricao"
+                                  promptText="Descreva brevemente o conteúdo..."
+                                  wrapText="true"
+                                  prefRowCount="3"
+                                  maxWidth="Infinity"/>
+
+                        <Label text="Link do material"
+                               style="-fx-text-fill: #243B64;"/>
+
+                        <TextField fx:id="campoLink"
+                                   promptText="https://..."
+                                   maxWidth="Infinity"/>
+
+                        <Label text="Você pode compartilhar um link externo ou explicar onde encontrar o material."
+                               wrapText="true"
+                               style="-fx-font-size: 11px;
+                                      -fx-text-fill: #68758A;"/>
+
+                        <Button fx:id="botaoSalvar"
+                                text="Publicar material"
+                                onAction="#salvarMaterial"
+                                maxWidth="Infinity"
+                                style="-fx-background-color: #243B64;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-padding: 11;
+                                       -fx-background-radius: 8;
+                                       -fx-cursor: hand;"/>
+
+                        <Button fx:id="botaoCancelar"
+                                text="Cancelar edição"
+                                onAction="#cancelarEdicao"
+                                visible="false"
+                                managed="false"
+                                maxWidth="Infinity"
+                                style="-fx-background-color: #E5EBF4;
+                                       -fx-text-fill: #243B64;
+                                       -fx-padding: 9;
+                                       -fx-background-radius: 8;
+                                       -fx-cursor: hand;"/>
+                    </VBox>
+
+                    <!-- LISTAGEM -->
+
+                    <VBox spacing="10"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 15;">
+
+                        <Label text="Materiais disponíveis"
+                               style="-fx-font-size: 17px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #243B64;"/>
+
+                        <Label fx:id="labelQuantidade"
+                               text="Nenhum material cadastrado."
+                               style="-fx-text-fill: #68758A;
+                                      -fx-font-size: 12px;"/>
+
+                        <VBox fx:id="listaMateriais"
+                              spacing="12"/>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

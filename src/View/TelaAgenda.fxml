@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane
+    xmlns="http://javafx.com/javafx/23.0.1"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="Controller.TelaAgendaController"
+    prefWidth="390.0"
+    prefHeight="844.0"
+    style="-fx-background-color: #F4F6FA;">
+
+    <top>
+        <VBox spacing="8"
+      style="-fx-background-color: #243B64;">
+
+    <padding>
+        <Insets top="18"
+                right="18"
+                bottom="18"
+                left="18"/>
+    </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Button text="&#x2190;"
+        onAction="#voltarAcademico"
+        minWidth="40"
+        prefWidth="40"
+        minHeight="40"
+        style="-fx-background-color: transparent;
+               -fx-text-fill: white;
+               -fx-font-family: 'System';
+               -fx-font-size: 24px;
+               -fx-font-weight: bold;
+               -fx-padding: 0;
+               -fx-cursor: hand;"/>
+
+                <VBox spacing="2">
+                    <Label text="Agenda acadêmica"
+                           style="-fx-text-fill: white;
+                                  -fx-font-size: 21px;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label text="Organize sua vida universitária"
+                           style="-fx-text-fill: #DCE6F5;
+                                  -fx-font-size: 12px;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: #F4F6FA;
+                           -fx-background-color: #F4F6FA;">
+
+            <content>
+                <VBox spacing="18">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+                    <!-- CALENDÁRIO -->
+
+                    <VBox spacing="12"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 15;">
+
+                        <Label text="Meu calendário"
+                               style="-fx-font-size: 17px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #243B64;"/>
+
+                        <HBox alignment="CENTER"
+                              spacing="12">
+
+                            <Button text="‹"
+                                    onAction="#mesAnterior"
+                                    style="-fx-background-color: #EAF0F8;
+                                           -fx-text-fill: #243B64;
+                                           -fx-font-size: 18px;"/>
+
+                            <Label fx:id="labelMes"
+                                   text="Mês"
+                                   minWidth="150"
+                                   alignment="CENTER"
+                                   style="-fx-font-size: 15px;
+                                          -fx-font-weight: bold;
+                                          -fx-text-fill: #243B64;"/>
+
+                            <Button text="›"
+                                    onAction="#proximoMes"
+                                    style="-fx-background-color: #EAF0F8;
+                                           -fx-text-fill: #243B64;
+                                           -fx-font-size: 18px;"/>
+                        </HBox>
+
+                        <GridPane fx:id="gradeCalendario"
+                                  hgap="5"
+                                  vgap="7"
+                                  alignment="CENTER"/>
+
+                        <Label fx:id="labelDataSelecionada"
+                               text="Compromissos do dia"
+                               style="-fx-font-size: 14px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #243B64;"/>
+
+                        <VBox fx:id="listaCompromissos"
+                              spacing="9"/>
+                    </VBox>
+
+                    <!-- CADASTRO -->
+
+                    <VBox spacing="12"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 15;">
+
+                        <Label text="Adicionar à agenda"
+                               style="-fx-font-size: 17px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #243B64;"/>
+
+                        <Label text="Tipo de registro"/>
+
+                        <ComboBox fx:id="campoTipo"
+                                  maxWidth="Infinity"
+                                  promptText="Selecione o tipo"/>
+
+                        <Label text="Título"/>
+
+                        <TextField fx:id="campoTitulo"
+                                   promptText="Ex.: Prova de Cálculo II"/>
+
+                        <Label text="Descrição"/>
+
+                        <TextArea fx:id="campoDescricao"
+                                  promptText="Descreva o compromisso..."
+                                  prefRowCount="3"
+                                  wrapText="true"/>
+
+                        <Label text="Categoria"/>
+
+                        <ComboBox fx:id="campoCategoria"
+                                  maxWidth="Infinity"
+                                  promptText="Selecione a categoria"/>
+
+                        <Label text="Data"/>
+
+                        <DatePicker fx:id="campoData"
+                                    maxWidth="Infinity"
+                                    promptText="Data do compromisso"/>
+
+                        <Label text="Horário de início"/>
+
+                        <TextField fx:id="campoHoraInicio"
+                                   promptText="Ex.: 14:00"/>
+
+                        <Label text="Horário de término (opcional)"/>
+
+                        <TextField fx:id="campoHoraFim"
+                                   promptText="Ex.: 16:00"/>
+
+                        <Label text="Local ou endereço"/>
+
+                        <TextField fx:id="campoLocal"
+                                   promptText="Ex.: Bloco B, sala 12"/>
+
+                        <Button fx:id="botaoSalvar"
+                                text="Adicionar à agenda"
+                                onAction="#salvarCompromisso"
+                                maxWidth="Infinity"
+                                style="-fx-background-color: #243B64;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-padding: 11;
+                                       -fx-background-radius: 8;
+                                       -fx-cursor: hand;"/>
+
+                        <Button fx:id="botaoCancelar"
+                                text="Cancelar edição"
+                                onAction="#cancelarEdicao"
+                                visible="false"
+                                managed="false"
+                                maxWidth="Infinity"
+                                style="-fx-background-color: #E5EBF4;
+                                       -fx-text-fill: #243B64;
+                                       -fx-padding: 9;
+                                       -fx-background-radius: 8;"/>
+                    </VBox>
+
+                    <!-- MINHAS SUGESTÕES -->
+
+                    <VBox spacing="10"
+                          style="-fx-background-color: white;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 15;">
+
+                        <Label text="Minhas sugestões de eventos"
+                               style="-fx-font-size: 17px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #243B64;"/>
+
+                        <Label text="Acompanhe os eventos que você sugeriu para a comunidade."
+                               wrapText="true"
+                               style="-fx-text-fill: #68758A;
+                                      -fx-font-size: 12px;"/>
+
+                        <VBox fx:id="listaSugestoes"
+                              spacing="9"/>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
