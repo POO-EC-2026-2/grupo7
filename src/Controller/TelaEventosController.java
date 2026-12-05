@@ -57,7 +57,7 @@ public class TelaEventosController {
 
     /* LISTAGEM DOS EVENTOS. */
 
-    // Método utilizado para atualizar atualizar lista eventos.
+    // Método utilizado para atualizar lista eventos.
     private void atualizarListaEventos() {
         listaEventos.getChildren().clear();
 
@@ -342,7 +342,7 @@ public class TelaEventosController {
 
     /* EXCLUIR EVENTO. */
 
-    // Método utilizado para remover excluir evento.
+    // Método utilizado para excluir evento.
     private void excluirEvento(Evento evento) {
         Usuario usuario = TelaLoginController.getUsuarioLogado();
 
