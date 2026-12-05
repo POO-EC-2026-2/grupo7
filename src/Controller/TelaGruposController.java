@@ -388,22 +388,17 @@ public class TelaGruposController {
     private void navegarPara(String caminho, String titulo) {
         try {
             java.net.URL recurso = getClass().getResource(caminho);
-
             if (recurso == null) {
                 throw new IllegalStateException("FXML não encontrado: " + caminho);
             }
-
             FXMLLoader loader = new FXMLLoader(recurso);
             Parent tela = loader.load();
-
             Stage stage = (Stage) navGrupos.getScene().getWindow();
-
             stage.setScene(new Scene(tela, 390, 844));
             stage.setTitle(titulo);
             stage.show();
         } catch (Exception e) {
             e.printStackTrace();
-
             mostrarAlerta(Alert.AlertType.ERROR, "Erro de navegação", e.toString());
         }
     }
