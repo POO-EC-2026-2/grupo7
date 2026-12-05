@@ -11,6 +11,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 // Classe responsável por iniciar e exibir a aplicação.
+/** Ponto de entrada da aplicação JavaFX. */
 public class TelaPrincipalFX extends Application {
     @Override
     public void start(Stage stage) throws Exception {
