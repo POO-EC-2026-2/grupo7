@@ -1,0 +1,31 @@
+@startuml
+
+title Caso de uso 10.3 - Cadastrar material de estudo
+
+|Usuário|
+start
+:Tela de materiais de estudo aberta;
+:Preencher título e disciplina;
+:Selecionar tipo de material;
+:Informar descrição e link, se desejar;
+
+repeat
+:Clicar em "Publicar material";
+
+|CampusHub|
+if(Todos os campos obrigatórios foram preenchidos?) then (Sim)
+:Cadastrar material com os dados do autor;
+:Exibir "Seu material foi publicado com sucesso.";
+:Limpar formulário;
+:Atualizar lista de materiais;
+stop
+else(Não)
+:Exibir aviso "Preencha os campos obrigatórios.";
+endif
+
+|Usuário|
+:Fechar o aviso e corrigir os campos;
+
+repeat while ()
+
+@enduml

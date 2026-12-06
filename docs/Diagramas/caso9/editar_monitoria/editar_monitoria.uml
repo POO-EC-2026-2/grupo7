@@ -1,0 +1,43 @@
+@startuml
+
+title Caso de uso 9.3 - Editar monitoria
+
+|Usuário|
+start
+:Tela de monitorias aberta;
+:Encontrar monitoria que deseja editar;
+
+|CampusHub|
+if(A monitoria é desse usuário?) then (Sim)
+:Exibir botão "Editar";
+
+|Usuário|
+:Clicar em "Editar";
+:Alterar os campos desejados;
+
+repeat
+:Clicar em "Salvar alterações";
+
+|CampusHub|
+if(Todos os campos foram preenchidos?) then (Sim)
+:Atualizar dados da monitoria;
+:Atualizar lista de monitorias;
+stop
+else(Não)
+:Exibir aviso "Preencha todos os campos para continuar.";
+endif
+
+|Usuário|
+:Fechar o aviso e corrigir os campos;
+
+repeat while ()
+-[hidden]->
+detach
+
+else(Não)
+|CampusHub|
+:Não exibir botão "Editar";
+endif
+stop
+
+@enduml

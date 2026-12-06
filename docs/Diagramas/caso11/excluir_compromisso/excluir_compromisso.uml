@@ -1,0 +1,28 @@
+@startuml
+
+title Caso de uso 11.4 - Excluir compromisso pessoal
+
+|Usuário|
+start
+:Tela da agenda aberta;
+:Selecionar o dia do compromisso;
+:Encontrar compromisso pessoal que deseja excluir;
+
+|CampusHub|
+:Exibir botão "Excluir";
+
+|Usuário|
+:Clicar em "Excluir";
+
+|CampusHub|
+:Exibir aviso "Deseja excluir este compromisso?"\ncom título do compromisso;
+
+|Usuário|
+:Clicar em "OK";
+
+|CampusHub|
+:Excluir o compromisso pessoal;
+:Atualizar calendário e lista de compromissos;
+stop
+
+@enduml

@@ -1,0 +1,27 @@
+@startuml
+
+title Caso de uso 12.4 - Excluir sugestão acadêmica
+
+|Usuário|
+start
+:Tela da agenda aberta;
+:Encontrar a própria sugestão que deseja excluir;
+
+|CampusHub|
+:Exibir botão "Excluir";
+
+|Usuário|
+:Clicar em "Excluir";
+
+|CampusHub|
+:Exibir aviso "Deseja excluir este compromisso?"\ncom título da sugestão;
+
+|Usuário|
+:Clicar em "OK";
+
+|CampusHub|
+:Excluir a sugestão;
+:Atualizar calendário, compromissos e sugestões;
+stop
+
+@enduml

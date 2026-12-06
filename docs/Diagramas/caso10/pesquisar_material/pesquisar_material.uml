@@ -1,0 +1,22 @@
+@startuml
+
+title Caso de uso 10.2 - Pesquisar materiais de estudo
+
+|Usuário|
+start
+:Tela de materiais de estudo aberta;
+:Digitar um termo de busca ou definir filtros de disciplina e tipo;
+
+|CampusHub|
+:Pesquisar pelo texto digitado no título ou disciplina;
+:Aplicar os filtros informados;
+:Atualizar quantidade de materiais encontrados;
+if(Há materiais correspondentes?) then (Sim)
+:Exibir os materiais e suas informações;
+stop
+else(Não)
+:Exibir "Nenhum material encontrado.\nExperimente alterar sua pesquisa ou publicar um novo material.";
+stop
+endif
+
+@enduml

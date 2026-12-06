@@ -1,0 +1,32 @@
+@startuml
+
+title Caso de uso 9.4 - Excluir monitoria
+
+|Usuário|
+start
+:Tela de monitorias aberta;
+:Encontrar monitoria que deseja excluir;
+
+|CampusHub|
+if(A monitoria é desse usuário?) then (Sim)
+:Exibir botão "Excluir";
+
+|Usuário|
+:Clicar em "Excluir";
+
+|CampusHub|
+:Exibir aviso "Deseja excluir esta monitoria?"\ncom título da monitoria;
+
+|Usuário|
+:Clicar em "OK";
+
+|CampusHub|
+:Excluir a monitoria;
+:Atualizar lista de monitorias;
+stop
+else(Não)
+:Não exibir botão "Excluir";
+endif
+stop
+
+@enduml

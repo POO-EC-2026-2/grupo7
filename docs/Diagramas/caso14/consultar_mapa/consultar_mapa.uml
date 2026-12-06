@@ -1,0 +1,18 @@
+@startuml
+
+title Caso de uso 14.1 - Consultar mapa do campus
+
+|Usuário|
+start
+:Tela principal aberta;
+:Abrir mapa do campus;
+
+|CampusHub|
+:Carregar imagem do mapa;
+:Exibir marcadores dos pontos de interesse;
+
+|Usuário|
+:Explorar o mapa e localizar os pontos de interesse;
+stop
+
+@enduml

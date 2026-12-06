@@ -1,0 +1,32 @@
+@startuml
+
+title Caso de uso 13.4 - Consultar notícias e comunicados
+
+|Usuário|
+start
+:Tela da atlética aberta;
+:Clicar em "Notícias e comunicados";
+
+|CampusHub|
+:Exibir tela com lista de notícias e filtros;
+
+|Usuário|
+:Digitar um termo de busca ou selecionar uma categoria, se desejar;
+
+|CampusHub|
+:Buscar notícias pelo título, conteúdo ou autor;
+:Aplicar filtro de categoria;
+:Atualizar quantidade de notícias encontradas;
+if(Há notícias correspondentes?) then (Sim)
+:Exibir notícias e comunicados com suas informações;
+
+|Usuário|
+:Consultar as notícias e os comunicados;
+stop
+else(Não)
+|CampusHub|
+:Exibir "Nenhuma notícia ou comunicado encontrado.";
+stop
+endif
+
+@enduml

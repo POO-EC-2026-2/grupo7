@@ -1,0 +1,32 @@
+@startuml
+
+title Caso de uso 10.5 - Excluir material de estudo
+
+|Usuário|
+start
+:Tela de materiais de estudo aberta;
+:Encontrar material que deseja excluir;
+
+|CampusHub|
+if(O material é desse usuário?) then (Sim)
+:Exibir botão "Excluir";
+
+|Usuário|
+:Clicar em "Excluir";
+
+|CampusHub|
+:Exibir aviso "Deseja excluir este material?"\ncom título do material;
+
+|Usuário|
+:Clicar em "OK";
+
+|CampusHub|
+:Excluir o material;
+:Atualizar lista de materiais;
+stop
+else(Não)
+:Não exibir botão "Excluir";
+stop
+endif
+
+@enduml

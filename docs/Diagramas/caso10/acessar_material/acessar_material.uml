@@ -1,0 +1,32 @@
+@startuml
+
+title Caso de uso 10.6 - Acessar material de estudo
+
+|Usuário|
+start
+:Tela de materiais de estudo aberta;
+:Encontrar material que deseja acessar;
+
+|CampusHub|
+if(O material possui link informado?) then (Sim)
+:Exibir opção "Acessar material";
+
+|Usuário|
+:Clicar em "Acessar material";
+
+|CampusHub|
+:Tentar abrir o link no navegador;
+if(Foi possível abrir o link?) then (Sim)
+:Abrir o endereço no navegador;
+stop
+else(Não)
+:Exibir aviso com o motivo da falha;
+stop
+endif
+
+else(Não)
+:Não exibir opção "Acessar material";
+stop
+endif
+
+@enduml
