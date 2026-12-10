@@ -1,9 +1,9 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.Missao;
-import Model.PontoInteresse;
-import Model.Usuario;
+import src.Model.Missao;
+import src.Model.PontoInteresse;
+import src.Model.Usuario;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -49,7 +49,7 @@ public class TelaMapaController {
 
     @FXML private void voltarInicio() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/View/TelaPrincipal.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/src/View/TelaPrincipal.fxml"));
 
             Parent tela = loader.load();
 
@@ -70,7 +70,7 @@ public class TelaMapaController {
     }
 
     private void carregarMapa() {
-        String caminho = "/imagens/Mapa_Campus_Samambaia.png";
+        String caminho = "/src/imagens/Mapa_Campus_Samambaia.png";
 
         URL recurso = getClass().getResource(caminho);
 
