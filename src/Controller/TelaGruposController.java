@@ -1,8 +1,8 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.Grupo;
-import Model.Usuario;
+import src.Model.Grupo;
+import src.Model.Usuario;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -376,13 +376,13 @@ public class TelaGruposController {
     }
 
     // Abrir início.
-    @FXML private void abrirInicio() { navegarPara("/View/TelaPrincipal.fxml", "CampusHub"); }
+    @FXML private void abrirInicio() { navegarPara("/src/View/TelaPrincipal.fxml", "CampusHub"); }
     // Abrir eventos.
-    @FXML private void abrirEventos() { navegarPara("/View/TelaEventos.fxml", "CampusHub - Eventos"); }
+    @FXML private void abrirEventos() { navegarPara("/src/View/TelaEventos.fxml", "CampusHub - Eventos"); }
     // Abrir grupos.
     @FXML private void abrirGrupos() { /* Já está na tela de grupos. */ }
     // Abrir perfil.
-    @FXML private void abrirPerfil() { navegarPara("/View/TelaPerfil.fxml", "CampusHub - Perfil"); }
+    @FXML private void abrirPerfil() { navegarPara("/src/View/TelaPerfil.fxml", "CampusHub - Perfil"); }
 
     // Navega para outra tela.
     private void navegarPara(String caminho, String titulo) {
