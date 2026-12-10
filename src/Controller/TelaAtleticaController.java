@@ -1,4 +1,4 @@
-package Controller;
+package src.Controller;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -79,23 +79,23 @@ public class TelaAtleticaController {
     }
 
     // Abrir início.
-    @FXML private void abrirInicio() { navegarPara("/View/TelaPrincipal.fxml", "CampusHub"); }
+    @FXML private void abrirInicio() { navegarPara("/src/View/TelaPrincipal.fxml", "CampusHub"); }
     // Abrir eventos.
-    @FXML private void abrirEventos() { navegarPara("/View/TelaEventos.fxml", "CampusHub - Eventos"); }
+    @FXML private void abrirEventos() { navegarPara("/src/View/TelaEventos.fxml", "CampusHub - Eventos"); }
     // Abrir grupos.
-    @FXML private void abrirGrupos() { navegarPara("/View/TelaGrupos.fxml", "CampusHub - Grupos"); }
+    @FXML private void abrirGrupos() { navegarPara("/src/View/TelaGrupos.fxml", "CampusHub - Grupos"); }
     // Abrir perfil.
-    @FXML private void abrirPerfil() { navegarPara("/View/TelaPerfil.fxml", "CampusHub - Perfil"); }
+    @FXML private void abrirPerfil() { navegarPara("/src/View/TelaPerfil.fxml", "CampusHub - Perfil"); }
     // Abrir área acadêmica.
-    @FXML private void abrirAcademico() { navegarPara("/View/TelaAcademica.fxml", "CampusHub - Acadêmico"); }
+    @FXML private void abrirAcademico() { navegarPara("/src/View/TelaAcademica.fxml", "CampusHub - Acadêmico"); }
     // Abrir área da atlética.
-    @FXML private void abrirAtletica() { navegarPara("/View/TelaAtletica.fxml", "CampusHub - Atlética"); }
+    @FXML private void abrirAtletica() { navegarPara("/src/View/TelaAtletica.fxml", "CampusHub - Atlética"); }
 
     // Funcionalidades da Atlética.
-    @FXML private void abrirModalidades() { navegarPara("/View/TelaModalidades.fxml", "CampusHub - Modalidades esportivas"); }
-    @FXML private void abrirEquipes() { navegarPara("/View/TelaEquipes.fxml", "CampusHub - Equipes e seletivas"); }
-    @FXML private void abrirCampeonatos() { navegarPara("/View/TelaCampeonatos.fxml", "CampusHub - Campeonatos"); }
-    @FXML private void abrirNoticias() { navegarPara("/View/TelaNoticiasAtletica.fxml", "CampusHub - Notícias e comunicados"); }
+    @FXML private void abrirModalidades() { navegarPara("/src/View/TelaModalidades.fxml", "CampusHub - Modalidades esportivas"); }
+    @FXML private void abrirEquipes() { navegarPara("/src/View/TelaEquipes.fxml", "CampusHub - Equipes e seletivas"); }
+    @FXML private void abrirCampeonatos() { navegarPara("/src/View/TelaCampeonatos.fxml", "CampusHub - Campeonatos"); }
+    @FXML private void abrirNoticias() { navegarPara("/src/View/TelaNoticiasAtletica.fxml", "CampusHub - Notícias e comunicados"); }
 
     // Aviso temporário.
     private void mostrarEmDesenvolvimento(String modulo) {
