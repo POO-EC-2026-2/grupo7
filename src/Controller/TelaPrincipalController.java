@@ -1,13 +1,13 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.Usuario;
-import Model.Evento;
-import Model.CompromissoAcademico;
-import Model.Publicacao;
-import Model.NoticiaAtletica;
-import Model.Campeonato;
-import Model.Equipe;
+import src.Model.Usuario;
+import src.Model.Evento;
+import src.Model.CompromissoAcademico;
+import src.Model.Publicacao;
+import src.Model.NoticiaAtletica;
+import src.Model.Campeonato;
+import src.Model.Equipe;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -417,15 +417,15 @@ public class TelaPrincipalController {
     }
 
     // Abrir eventos.
-    @FXML private void abrirEventos() { navegarPara("/View/TelaEventos.fxml", "CampusHub - Eventos"); }
+    @FXML private void abrirEventos() { navegarPara("/src/View/TelaEventos.fxml", "CampusHub - Eventos"); }
     // Abrir grupos.
-    @FXML private void abrirGrupos() { navegarPara("/View/TelaGrupos.fxml", "CampusHub - Grupos"); }
+    @FXML private void abrirGrupos() { navegarPara("/src/View/TelaGrupos.fxml", "CampusHub - Grupos"); }
     // Abrir área acadêmica.
-    @FXML private void abrirAcademico() { navegarPara("/View/TelaAcademica.fxml", "CampusHub - Acadêmico"); }
+    @FXML private void abrirAcademico() { navegarPara("/src/View/TelaAcademica.fxml", "CampusHub - Acadêmico"); }
     // Abrir área da Atlética.
-    @FXML private void abrirAtletica() { navegarPara("/View/TelaAtletica.fxml", "CampusHub - Atlética"); }
+    @FXML private void abrirAtletica() { navegarPara("/src/View/TelaAtletica.fxml", "CampusHub - Atlética"); }
     // Abrir perfil.
-    @FXML private void abrirPerfil() { navegarPara("/View/TelaPerfil.fxml", "CampusHub - Perfil"); }
+    @FXML private void abrirPerfil() { navegarPara("/src/View/TelaPerfil.fxml", "CampusHub - Perfil"); }
     // Voltar ao início.
     @FXML private void abrirInicio() { /* Já está na tela principal. */ }
 
@@ -436,7 +436,7 @@ public class TelaPrincipalController {
             mostrarEmDesenvolvimento("Mapa disponível para estudantes da UFG");
             return;
         }
-        navegarPara("/View/TelaMapa.fxml", "CampusHub - Mapa");
+        navegarPara("/src/View/TelaMapa.fxml", "CampusHub - Mapa");
     }
 
     // Navegação.
