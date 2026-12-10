@@ -1,10 +1,10 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.CompromissoAcademico.Categoria;
-import Model.CompromissoAcademico.Tipo;
-import Model.CompromissoAcademico;
-import Model.Usuario;
+import src.Model.CompromissoAcademico.Categoria;
+import src.Model.CompromissoAcademico.Tipo;
+import src.Model.CompromissoAcademico;
+import src.Model.Usuario;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -366,6 +366,8 @@ public class TelaAgendaController {
             atualizarSugestoes();
         } catch (IllegalArgumentException e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Verifique os dados", e.getMessage());
+        } catch (IllegalStateException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Erro ao salvar", e.getMessage());
         } catch (Exception e) {
             mostrarAlerta(Alert.AlertType.WARNING, "Dados inválidos", "Confira o horário informado. Utilize o formato HH:mm.");
         }
@@ -569,7 +571,7 @@ public class TelaAgendaController {
     // Navega para outra tela.
     @FXML private void voltarAcademico() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/View/TelaAcademica.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/src/View/TelaAcademica.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) gradeCalendario.getScene().getWindow();
             stage.setScene(new Scene(root, 390, 844));
