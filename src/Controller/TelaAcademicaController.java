@@ -1,4 +1,4 @@
-package Controller;
+package src.Controller;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -78,23 +78,23 @@ public class TelaAcademicaController {
     }
 
     // Abrir início.
-    @FXML private void abrirInicio() { navegarPara("/View/TelaPrincipal.fxml", "CampusHub"); }
+    @FXML private void abrirInicio() { navegarPara("/src/View/TelaPrincipal.fxml", "CampusHub"); }
     // Abrir eventos.
-    @FXML private void abrirEventos() { navegarPara("/View/TelaEventos.fxml", "CampusHub - Eventos"); }
+    @FXML private void abrirEventos() { navegarPara("/src/View/TelaEventos.fxml", "CampusHub - Eventos"); }
     // Abrir grupos.
-    @FXML private void abrirGrupos() { navegarPara("/View/TelaGrupos.fxml", "CampusHub - Grupos"); }
+    @FXML private void abrirGrupos() { navegarPara("/src/View/TelaGrupos.fxml", "CampusHub - Grupos"); }
     // Abrir perfil.
-    @FXML private void abrirPerfil() { navegarPara("/View/TelaPerfil.fxml", "CampusHub - Perfil"); }
+    @FXML private void abrirPerfil() { navegarPara("/src/View/TelaPerfil.fxml", "CampusHub - Perfil"); }
     // Abrir área acadêmica.
-    @FXML private void abrirAcademico() { navegarPara("/View/TelaAcademica.fxml", "CampusHub - Acadêmico"); }
+    @FXML private void abrirAcademico() { navegarPara("/src/View/TelaAcademica.fxml", "CampusHub - Acadêmico"); }
     // Abrir área da atlética.
-    @FXML private void abrirAtletica() { navegarPara("/View/TelaAtletica.fxml", "CampusHub - Atlética"); }
+    @FXML private void abrirAtletica() { navegarPara("/src/View/TelaAtletica.fxml", "CampusHub - Atlética"); }
 
     // Funcionalidades acadêmicas.
-    @FXML private void abrirMural() { navegarPara("/View/TelaMural.fxml", "CampusHub - Mural Acadêmico"); }
-    @FXML private void abrirMonitorias() { navegarPara("/View/TelaMonitorias.fxml", "CampusHub - Monitorias"); }
-    @FXML private void abrirAgenda() { navegarPara("/View/TelaAgenda.fxml", "CampusHub - Agenda Acadêmica"); }
-    @FXML private void abrirMateriais() { navegarPara("/View/TelaMateriais.fxml", "CampusHub - Materiais de Estudo"); }
+    @FXML private void abrirMural() { navegarPara("/src/View/TelaMural.fxml", "CampusHub - Mural Acadêmico"); }
+    @FXML private void abrirMonitorias() { navegarPara("/src/View/TelaMonitorias.fxml", "CampusHub - Monitorias"); }
+    @FXML private void abrirAgenda() { navegarPara("/src/View/TelaAgenda.fxml", "CampusHub - Agenda Acadêmica"); }
+    @FXML private void abrirMateriais() { navegarPara("/src/View/TelaMateriais.fxml", "CampusHub - Materiais de Estudo"); }
 
     // Aviso temporário.
     private void mostrarEmDesenvolvimento(String modulo) {
