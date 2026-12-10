@@ -1,7 +1,7 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.Usuario;
+import src.Model.Usuario;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -44,14 +44,14 @@ public class TelaLoginController {
 
             mensagemErro.setText("");
 
-            abrirTela("/View/TelaPrincipal.fxml", "CampusHub", "Erro ao abrir a tela principal.");
+            abrirTela("/src/View/TelaPrincipal.fxml", "CampusHub", "Erro ao abrir a tela principal.");
         } else {
             mensagemErro.setText("E-mail ou senha incorretos.");
         }
     }
 
     @FXML private void abrirCadastro() {
-        abrirTela("/View/TelaCadastro.fxml", "Cadastro - CampusHub", "Não foi possível abrir o cadastro.");
+        abrirTela("/src/View/TelaCadastro.fxml", "Cadastro - CampusHub", "Não foi possível abrir o cadastro.");
     }
 
     // Abre outra tela e mantém o tamanho padrão da janela do aplicativo.
