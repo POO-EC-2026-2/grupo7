@@ -1,11 +1,11 @@
-package Model;
+package src.Model;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-// Classe responsável por representar uma publicação criada por um usuário.
+// Classe de publicações criadas por um usuário.
 public class Publicacao {
-    // Atributos da classe.
+    // Atributos da publicação.
     private final String id;
     private final String autorEmail;
     private final String autorNome;
@@ -37,7 +37,7 @@ public class Publicacao {
         this.dataAtualizacao = dataAtualizacao;
     }
 
-    // Getter do id.
+    // Getter do id da publicação.
     public String getId() {
         return id;
     }
@@ -52,33 +52,33 @@ public class Publicacao {
         return autorNome;
     }
 
-    // Getter do título.
+    // Getter do título da publicação.
     public String getTitulo() {
         return titulo;
     }
 
-    // Getter do conteúdo.
+    // Getter do conteúdo da publicação.
     public String getConteudo() {
         return conteudo;
     }
 
-    // Getter da data de criação.
+    // Getter da data de criação da publicação.
     public LocalDateTime getDataCriacao() {
         return dataCriacao;
     }
 
-    // Getter da data de atualização.
+    // Getter da data de atualização da publicação.
     public LocalDateTime getDataAtualizacao() {
         return dataAtualizacao;
     }
 
-    // Setter do título.
+    // Setter do título da publicação.
     public void setTitulo(String titulo) {
         this.titulo = titulo;
         this.dataAtualizacao = LocalDateTime.now();
     }
 
-    // Setter do conteúdo.
+    // Setter do conteúdo da publicação.
     public void setConteudo(String conteudo) {
         this.conteudo = conteudo;
         this.dataAtualizacao = LocalDateTime.now();
