@@ -1,7 +1,7 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.Modalidade;
+import src.Model.Modalidade;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -102,7 +102,7 @@ public class TelaModalidadesController {
     // Navega para outra tela.
     @FXML private void voltarAtletica() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/View/TelaAtletica.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/src/View/TelaAtletica.fxml"));
             Parent tela = loader.load();
             Stage stage = (Stage) listaModalidades.getScene().getWindow();
             stage.setScene(new Scene(tela, 390, 844));
