@@ -1,8 +1,8 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.Publicacao;
-import Model.Usuario;
+import src.Model.Publicacao;
+import src.Model.Usuario;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -256,7 +256,7 @@ public class TelaMuralController {
     // Navega para outra tela.
     @FXML private void voltarAcademico() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/View/TelaAcademica.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/src/View/TelaAcademica.fxml"));
             Parent tela = loader.load();
             Stage stage = (Stage) listaPublicacoes.getScene().getWindow();
             stage.setScene(new Scene(tela, 390, 844));
