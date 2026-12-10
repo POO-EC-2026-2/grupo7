@@ -1,9 +1,9 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.MaterialEstudo.Tipo;
-import Model.MaterialEstudo;
-import Model.Usuario;
+import src.Model.MaterialEstudo.Tipo;
+import src.Model.MaterialEstudo;
+import src.Model.Usuario;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -356,7 +356,7 @@ public class TelaMateriaisController {
     // Navega para outra tela.
     @FXML private void voltarAcademico() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/View/TelaAcademica.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/src/View/TelaAcademica.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) listaMateriais.getScene().getWindow();
             stage.setScene(new Scene(root, 390, 844));
