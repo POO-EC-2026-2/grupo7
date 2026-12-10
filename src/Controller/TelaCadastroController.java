@@ -1,7 +1,7 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.Usuario;
+import src.Model.Usuario;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -76,7 +76,7 @@ public class TelaCadastroController {
 
     @FXML private void voltarLogin() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/View/TelaLogin.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/src/View/TelaLogin.fxml"));
 
             Parent tela = loader.load();
 
