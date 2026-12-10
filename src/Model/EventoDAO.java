@@ -152,7 +152,7 @@ public class EventoDAO {
         }
     }
 
-    // Método DELETE - Exclui evento.
+    // Método DELETE - Exclui eventos.
     public boolean excluir(String id) {
         if (id == null) {
             return false;
