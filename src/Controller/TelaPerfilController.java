@@ -1,7 +1,7 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.Usuario;
+import src.Model.Usuario;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -275,17 +275,17 @@ public class TelaPerfilController {
     }
 
     // Abrir início.
-    @FXML private void abrirInicio() { navegarPara("/View/TelaPrincipal.fxml", "CampusHub - Início"); }
+    @FXML private void abrirInicio() { navegarPara("/src/View/TelaPrincipal.fxml", "CampusHub - Início"); }
     // Abrir eventos.
-    @FXML private void abrirEventos() { navegarPara("/View/TelaEventos.fxml", "CampusHub - Eventos"); }
+    @FXML private void abrirEventos() { navegarPara("/src/View/TelaEventos.fxml", "CampusHub - Eventos"); }
     // Abrir grupos.
-    @FXML private void abrirGrupos() { navegarPara("/View/TelaGrupos.fxml", "CampusHub - Grupos"); }
+    @FXML private void abrirGrupos() { navegarPara("/src/View/TelaGrupos.fxml", "CampusHub - Grupos"); }
     // Abrir perfil.
     @FXML private void abrirPerfil() { /* Já está na tela de perfil. */ }
 
     @FXML private void sairDaConta() {
         TelaLoginController.encerrarSessao();
-        navegarPara("/View/TelaLogin.fxml", "CampusHub - Login");
+        navegarPara("/src/View/TelaLogin.fxml", "CampusHub - Login");
     }
     
     // Navega para outra tela.
