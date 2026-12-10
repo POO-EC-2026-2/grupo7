@@ -1,8 +1,8 @@
-package Controller;
+package src.Controller;
 
 // Model.
-import Model.Monitoria;
-import Model.Usuario;
+import src.Model.Monitoria;
+import src.Model.Usuario;
 
 // JavaFX.
 import javafx.fxml.FXML;
@@ -85,23 +85,23 @@ public class TelaMonitoriasController {
             return;
         }
 
-        if (monitoriaEmEdicao == null) {
-            monitoriaController.cadastrar(usuario.getEmail(), usuario.getNome(), disciplina, titulo, descricao, modalidade, localOuLink);
-        } else {
-            boolean editado = monitoriaController.editar(monitoriaEmEdicao, usuario.getEmail(), disciplina, titulo, descricao, modalidade, localOuLink);
+        try {
+            if (monitoriaEmEdicao == null) {
+                monitoriaController.cadastrar(usuario.getEmail(), usuario.getNome(), disciplina, titulo, descricao, modalidade, localOuLink);
+            } else {
+                boolean editado = monitoriaController.editar(monitoriaEmEdicao, usuario.getEmail(), disciplina, titulo, descricao, modalidade, localOuLink);
 
-            if (!editado) {
-                mostrarAlerta(
-                        Alert.AlertType.ERROR,
-                        "Erro",
-                        "Não foi possível editar esta monitoria."
-                );
-                return;
+                if (!editado) {
+                    mostrarAlerta(Alert.AlertType.ERROR, "Erro", "Não foi possível editar esta monitoria.");
+                    return;
+                }
             }
-        }
 
-        limparFormulario();
-        atualizarMonitorias();
+            limparFormulario();
+            atualizarMonitorias();
+        } catch (IllegalStateException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, "Erro ao salvar", e.getMessage());
+        }
     }
 
     // Atualizar listagem.
@@ -316,7 +316,7 @@ public class TelaMonitoriasController {
     // Navega para outra tela.
     @FXML private void voltarAcademico() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/View/TelaAcademica.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/src/View/TelaAcademica.fxml"));
             Parent tela = loader.load();
             Stage stage = (Stage) listaMonitorias.getScene().getWindow();
             stage.setScene(new Scene(tela, 390, 844));
