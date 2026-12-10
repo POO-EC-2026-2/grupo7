@@ -7,7 +7,7 @@
 <BorderPane
     xmlns="http://javafx.com/javafx/23"
     xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="Controller.TelaModalidadesController"
+    fx:controller="src.Controller.TelaModalidadesController"
     prefWidth="390.0"
     prefHeight="844.0"
     style="-fx-background-color: #F4F6FA;">

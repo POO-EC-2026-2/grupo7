@@ -16,7 +16,7 @@
             style="-fx-background-color: #F4F6FA;"
             xmlns="http://javafx.com/javafx/23"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Controller.TelaAtleticaController">
+            fx:controller="src.Controller.TelaAtleticaController">
 
     <!-- CABEÇALHO FIXO -->
     <top>

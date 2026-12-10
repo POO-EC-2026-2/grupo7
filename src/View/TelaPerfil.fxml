@@ -16,7 +16,7 @@
             prefWidth="390.0"
             xmlns="http://javafx.com/javafx/23"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Controller.TelaPerfilController">
+            fx:controller="src.Controller.TelaPerfilController">
 
     <top>
         <VBox spacing="12.0"

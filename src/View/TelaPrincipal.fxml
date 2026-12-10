@@ -19,7 +19,7 @@
     style="-fx-background-color: #F4F6FA;"
     xmlns="http://javafx.com/javafx/23"
     xmlns:fx="http://javafx.com/fxml/1"
-    fx:controller="Controller.TelaPrincipalController">
+    fx:controller="src.Controller.TelaPrincipalController">
 
     <!-- CABEÇALHO FIXO -->
     <top>

@@ -1,6 +1,6 @@
-package View;
+package src.View;
 
-import Model.BancoDados;
+import src.Model.BancoDados;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 public class TelaPrincipalFX extends Application {
     @Override
     public void start(Stage stage) throws Exception {
-        // Inicializa o banco de dados
+        // Inicializa o banco de dados.
         BancoDados.inicializar();
 
         // A View é carregada do FXML; seu Controller é associado pelo próprio JavaFX.
@@ -28,14 +28,14 @@ public class TelaPrincipalFX extends Application {
         Scene cena = new Scene(fundo, 390, 844);
 
         stage.setTitle("CampusHub - Login");
-        stage.getIcons().add(new Image(getClass().getResourceAsStream("/imagens/CampusHub_Logo.png")));
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/src/imagens/CampusHub_Logo.png")));
 
         stage.setScene(cena);
         stage.setResizable(false);
         stage.show();
     }
 
-    // Método Main
+    // Método Main.
     public static void main(String[] args) {
         launch(args);
     }
