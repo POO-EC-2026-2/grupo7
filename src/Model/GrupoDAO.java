@@ -1,4 +1,4 @@
-package Model;
+package src.Model;
 
 // Conexão ativa com o banco de dados.
 import java.sql.Connection;
