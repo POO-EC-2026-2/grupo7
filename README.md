@@ -455,7 +455,7 @@ O líder acompanha essa integração e a organização geral do trabalho. O dese
 
 ## 12. Organização do repositório
 
-A estrutura principal da versão atual é:
+A estrutura principal da versão analisada é:
 
 ```text
 grupo7-main/
@@ -468,23 +468,24 @@ grupo7-main/
 |   |-- lista-casos-de-uso.md
 |   |-- Diagramas/
 |   |   |-- caso1/ ... caso14/
+|   |   |-- classes/
 |   |   `-- arquivos UML (.uml) e imagens (.png)
 |   `-- testes/
 |       |-- relatorio1.md
 |       |-- relatorio2.md
-|       `-- relatoriofinal.md
+|       |-- relatoriofinal.md
+|       `-- relatoriofinal - etapa2.md
+|
+|-- reports/
+|   `-- relatórios individuais dos integrantes
 |
 `-- src/
     |-- +libs/
     |   |-- slf4j-api-1.7.36.jar
     |   `-- sqlite-jdbc-3.46.0.0.jar
     |
-    |-- Controller/
-    |   `-- 32 classes Controller
-    |
-    |-- Model/
-    |   `-- 19 classes de domínio/infraestrutura e 8 DAOs
-    |
+    |-- Controller/  (32 classes)
+    |-- Model/       (27 classes, incluindo 8 DAOs)
     |-- View/
     |   |-- TelaPrincipalFX.java
     |   `-- 17 arquivos FXML
@@ -495,36 +496,43 @@ grupo7-main/
         `-- Mapa_Campus_Samambaia.png
 ```
 
-A pasta `docs/Diagramas/` reúne 14 diretórios de casos de uso, com diagramas UML e imagens correspondentes. O repositório também contém dois documentos de casos de uso (`casos-de-uso.md` e `lista-casos-de-uso.md`) e três relatórios de QA.
+O inventário do ZIP analisado contém **60 arquivos Java**, distribuídos em 27 arquivos no pacote `Model`, 32 no pacote `Controller` e a classe de inicialização `TelaPrincipalFX` no pacote `View`. Também foram identificados 17 arquivos FXML, com referências `fx:controller` para classes existentes em `src.Controller`.
 
-A pasta `src/+libs/` contém as bibliotecas JAR utilizadas pelo projeto. `src/imagens/` reúne os arquivos gráficos utilizados pela interface. Os diretórios `src/Model`, `src/Controller` e `src/View` correspondem aos pacotes Java `src.Model`, `src.Controller` e `src.View`.
+A pasta `docs/Diagramas/` reúne diagramas UML de 14 casos de uso e o diagrama de classes. Os documentos `casos-de-uso.md` e `lista-casos-de-uso.md` descrevem os requisitos e os fluxos previstos. A pasta `docs/testes/` mantém os relatórios de QA de cada etapa. A pasta `reports/` contém os relatórios individuais dos integrantes.
 
-## 13. Testes e situação da validação
+## 13. Testes, QA e situação da validação
 
-O repositório contém três relatórios de QA em `docs/testes/`:
+Os registros de testes estão em `docs/testes/`. É importante distinguir os relatórios históricos das verificações realizadas na versão mais recente: os testes de 30/11, 02/12 e 05/12 descrevem estados anteriores do projeto, enquanto `relatoriofinal - etapa2.md` registra a atualização mais recente incluída neste repositório.
 
-- `relatorio1.md` — relatório de 30/11/2026.
-- `relatorio2.md` — relatório de 02/12/2026.
-- `relatoriofinal.md` — relatório de 05/12/2026.
+### 13.1. Relatórios disponíveis
 
-O relatório final registra compilação conjunta de 56 classes, carregamento das 17 telas FXML e testes de CRUD. Também registra testes de persistência em SQLite para usuários, eventos, grupos e publicações. Para monitorias, materiais de estudo e compromissos pessoais, aquele relatório registrou armazenamento em memória.
+| Documento | Data | Escopo registrado |
+|---|---:|---|
+| [`relatorio1.md`](docs/testes/relatorio1.md) | 30/11/2026 | Compilação inicial dos Models e Controllers disponíveis e testes de CRUD em memória para atlética e atividades acadêmicas. |
+| [`relatorio2.md`](docs/testes/relatorio2.md) | 02/12/2026 | Inclusão dos primeiros DAOs, testes de CRUD e persistência de usuários, eventos, grupos e publicações; testes funcionais dos módulos ainda mantidos em memória; análise inicial das interfaces. |
+| [`relatoriofinal.md`](docs/testes/relatoriofinal.md) | 05/12/2026 | Compilação de 56 classes, carregamento das 17 telas FXML, testes funcionais e confirmação de persistência para os módulos então conectados ao SQLite. |
+| [`relatoriofinal - etapa2.md`](docs/testes/relatoriofinal%20-%20etapa2.md) | 11/12/2026 | Atualização para 60 classes Java, inclusão de quatro DAOs, revisão dos pacotes e recursos, validação dos 17 FXML e execução manual pelo BlueJ. |
 
-**Atenção à diferença de versão:** o ZIP atual contém 60 arquivos Java e oito DAOs. Em relação ao escopo descrito no relatório final de 05/12/2026, a versão atual inclui `CompromissoAcademicoDAO`, `MaterialEstudoDAO`, `MissaoDAO` e `MonitoriaDAO`, além das classes e controllers correspondentes. Portanto, os resultados do relatório são evidências históricas da versão testada, não uma validação integral dos quatro DAOs adicionados posteriormente.
+### 13.2. Verificações da versão atual
 
-No estado atual do ZIP, o inventário estático identifica:
-- 27 classes no diretório `Model` (19 classes de domínio/infraestrutura e 8 DAOs);
-- 32 classes no diretório `Controller`;
-- 1 classe Java de inicialização no diretório `View`;
-- 17 arquivos FXML, cada um associado a um controller declarado.
+De acordo com o relatório de QA de 11/12/2026, foram realizadas as seguintes verificações:
 
-Não foi identificado um conjunto de testes automatizados configurado por Maven, Gradle ou framework de testes. Recomenda-se atualizar o relatório de QA e executar novamente os testes de compilação, inicialização, persistência e fluxos funcionais para cobrir a versão atual, especialmente os quatro DAOs acrescentados.
+| Verificação | Resultado registrado |
+|---|---|
+| Compilação conjunta das 60 classes Java com Java 21 e dependências configuradas | **Passou** |
+| Padronização das declarações de pacote para `src.Model`, `src.Controller` e `src.View` | **Passou** |
+| Busca por imports internos no formato antigo, sem o prefixo `src.` | Nenhuma ocorrência encontrada |
+| Estrutura XML dos 17 arquivos FXML | **Passou** |
+| Correspondência dos 17 valores `fx:controller` com classes existentes | **Passou** |
+| Verificação dos caminhos absolutos de recursos identificados no código | Nenhum arquivo ausente encontrado |
+| Abertura do projeto pela pasta principal no BlueJ, compilação e execução de `TelaPrincipalFX` | **Passou** |
 
 ## 14. Limitações conhecidas e próximos passos
 
 O CampusHub é um protótipo acadêmico em evolução. Entre as limitações observadas nesta versão estão:
 
 - A aplicação executa em desktop e simula uma experiência mobile.
-- A persistência SQLite possui oito DAOs: usuários, publicações, eventos, grupos, monitorias, materiais de estudo, compromissos acadêmicos e missões.
+- A persistência SQLite está implementada por oito DAOs: usuários, publicações, eventos, grupos, monitorias, materiais de estudo, compromissos acadêmicos e missões. A cobertura funcional dos quatro DAOs incorporados na etapa 2 ainda precisa de uma rodada específica de QA, conforme a seção 13.
 - Atividades acadêmicas, atlética, modalidades, equipes, campeonatos, notícias, campus e pontos de interesse possuem Models e Controllers, mas não possuem DAOs específicos identificados nesta versão.
 - A foto de perfil é referenciada por caminho de arquivo local.
 - Não foi identificado sistema de mensagens entre usuários.
@@ -644,7 +652,7 @@ As referências abaixo incluem a documentação das tecnologias utilizadas e os 
 
 - [`docs/casos-de-uso.md`](docs/casos-de-uso.md) — descrição textual dos casos de uso.
 - [`docs/Diagramas/`](docs/Diagramas/) — diagramas UML e imagens correspondentes.
-- [`docs/testes/relatorio1.md`](docs/testes/relatorio1.md) — relatório histórico de QA e verificações de uma versão anterior.
+- [`docs/testes/relatorio1.md`](docs/testes/relatorio1.md) — relatório histórico de QA (30/11/2026).\n- [`docs/testes/relatorio2.md`](docs/testes/relatorio2.md) — relatório de QA e testes de persistência (02/12/2026).\n- [`docs/testes/relatoriofinal.md`](docs/testes/relatoriofinal.md) — validação da etapa anterior (05/12/2026).\n- [`docs/testes/relatoriofinal - etapa2.md`](docs/testes/relatoriofinal%20-%20etapa2.md) — validação mais recente da etapa 2 (11/12/2026).
 - [Repositório do Grupo 7 no GitHub](https://github.com/POO-EC-2026-2/grupo7)
 
 ---
