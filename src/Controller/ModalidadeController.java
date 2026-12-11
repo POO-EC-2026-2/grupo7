@@ -1,6 +1,6 @@
-package Controller;
+package src.Controller;
 
-import Model.Modalidade;
+import src.Model.Modalidade;
 
 import java.util.ArrayList;
 import java.util.List;

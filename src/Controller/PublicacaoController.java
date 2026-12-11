@@ -1,7 +1,7 @@
-package Controller;
+package src.Controller;
 
-import Model.Publicacao;
-import Model.PublicacaoDAO;
+import src.Model.Publicacao;
+import src.Model.PublicacaoDAO;
 
 import java.sql.SQLException;
 import java.util.List;

@@ -1,69 +1,64 @@
-package Controller;
+package src.Controller;
 
-import Model.Monitoria;
+import src.Model.Monitoria;
+import src.Model.MonitoriaDAO;
 
-import java.util.ArrayList;
 import java.util.List;
 
-// Classe de controle das monitorias acadêmicas.
+// Classe de controle das monitorias acadêmicas e das operações de acesso aos dados.
 public class MonitoriaController {
     // Atributos.
     private static final MonitoriaController instancia = new MonitoriaController();
-
-    private final List<Monitoria> monitorias;
+    private final MonitoriaDAO dao;
 
     // Construtor.
     private MonitoriaController() {
-        monitorias = new ArrayList<>();
+        dao = new MonitoriaDAO();
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método utilizado para obter a instância única do controlador.
     public static MonitoriaController getInstancia() {
         return instancia;
     }
 
-    // Método CREATE - Cadastra ou registra informações.
-    public Monitoria cadastrar(String autorEmail, String autorNome, String disciplina, String titulo, String descricao, String modalidade, String localOuLink) {
-        Monitoria monitoria = new Monitoria(autorEmail, autorNome, disciplina, titulo, descricao, modalidade, localOuLink);
+    // Método CREATE - Cadastra monitorias.
+    public Monitoria cadastrar(String autorEmail, String autorNome, String disciplina, String titulo,
+                               String descricao, String modalidade, String localOuLink) {
+        Monitoria monitoria = new Monitoria(
+            autorEmail,
+            autorNome,
+            disciplina,
+            titulo,
+            descricao,
+            modalidade,
+            localOuLink
+        );
 
-        monitorias.add(monitoria);
+        if (!dao.salvar(monitoria)) {
+            throw new IllegalStateException(
+                "Não foi possível salvar a monitoria no banco de dados. Verifique se o usuário está cadastrado."
+            );
+        }
 
         return monitoria;
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa monitorias.
     public List<Monitoria> listarTodas() {
-        List<Monitoria> resultado = new ArrayList<>(monitorias);
-
-        for (int i = 0; i < resultado.size(); i++) {
-            for (int j = i + 1; j < resultado.size(); j++) {
-                if (resultado.get(j).getDataCriacao().isAfter(resultado.get(i).getDataCriacao())) {
-                    Monitoria temporaria = resultado.get(i);
-                    resultado.set(i, resultado.get(j));
-                    resultado.set(j, temporaria);
-                }
-            }
-        }
-
-        return resultado;
+        return dao.listarTodas();
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa monitorias pelo id.
     public Monitoria buscarPorId(String id) {
-        for (Monitoria monitoria : monitorias) {
-            if (monitoria.getId().equals(id)) {
-                return monitoria;
-            }
-        }
-
-        return null;
+        return dao.buscarPorId(id);
     }
 
-    // Método UPDATE - Atualiza informações.
-    public boolean editar(String id, String autorEmail, String disciplina, String titulo, String descricao, String modalidade, String localOuLink) {
+    // Método UPDATE - Atualiza monitorias.
+    public boolean editar(String id, String autorEmail, String disciplina, String titulo, String descricao,
+                          String modalidade, String localOuLink) {
         Monitoria monitoria = buscarPorId(id);
 
-        if (monitoria == null || !monitoria.getAutorEmail().equals(autorEmail)) {
+        if (monitoria == null || autorEmail == null || !monitoria.getAutorEmail().equalsIgnoreCase(autorEmail)) {
             return false;
         }
 
@@ -73,17 +68,26 @@ public class MonitoriaController {
         monitoria.setModalidade(modalidade);
         monitoria.setLocalOuLink(localOuLink);
 
+        if (!dao.atualizar(monitoria)) {
+            throw new IllegalStateException("Não foi possível atualizar a monitoria no banco de dados.");
+        }
+
         return true;
     }
 
-    // Método DELETE - Exclui ou remove informações.
+    // Método DELETE - Exclui monitorias.
     public boolean excluir(String id, String autorEmail) {
         Monitoria monitoria = buscarPorId(id);
 
-        if (monitoria == null || !monitoria.getAutorEmail().equals(autorEmail)) {
+        if (monitoria == null || autorEmail == null
+                || !monitoria.getAutorEmail().equalsIgnoreCase(autorEmail)) {
             return false;
         }
 
-        return monitorias.remove(monitoria);
+        if (!dao.excluir(id, autorEmail)) {
+            throw new IllegalStateException("Não foi possível excluir a monitoria do banco de dados.");
+        }
+
+        return true;
     }
 }

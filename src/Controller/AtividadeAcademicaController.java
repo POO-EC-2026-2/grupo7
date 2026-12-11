@@ -1,6 +1,6 @@
-package Controller;
+package src.Controller;
 
-import Model.AtividadeAcademica;
+import src.Model.AtividadeAcademica;
 import java.util.ArrayList;
 
 // Classe de controle das atividades.

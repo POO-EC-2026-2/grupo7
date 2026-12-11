@@ -1,6 +1,6 @@
-package Controller;
+package src.Controller;
 
-import Model.Equipe;
+import src.Model.Equipe;
 
 import java.util.ArrayList;
 import java.util.List;

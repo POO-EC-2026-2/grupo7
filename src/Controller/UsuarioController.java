@@ -1,7 +1,7 @@
-package Controller;
+package src.Controller;
 
-import Model.Usuario;
-import Model.UsuarioDAO;
+import src.Model.Usuario;
+import src.Model.UsuarioDAO;
 
 import java.sql.SQLException;
 import java.util.ArrayList;

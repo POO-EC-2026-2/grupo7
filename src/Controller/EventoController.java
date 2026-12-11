@@ -1,8 +1,8 @@
-package Controller;
+package src.Controller;
 
-import Model.Evento;
-import Model.Usuario;
-import Model.EventoDAO;
+import src.Model.Evento;
+import src.Model.Usuario;
+import src.Model.EventoDAO;
 
 import java.util.ArrayList;
 

@@ -1,6 +1,6 @@
-package Controller;
+package src.Controller;
 
-import Model.Atletica;
+import src.Model.Atletica;
 import java.util.ArrayList;
 
 // Classe de controle das atléticas.

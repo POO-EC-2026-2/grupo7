@@ -1,33 +1,25 @@
-package Controller;
+package src.Controller;
 
-import Model.Missao;
-import Model.Usuario;
+import src.Model.Missao;
+import src.Model.MissaoDAO;
+import src.Model.Usuario;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
 
-// Classe de controle das missões e do progresso dos usuários.
+// Classe de controle das missões, das conclusões e do progresso dos usuários.
 public class MissaoController {
     // Atributos.
-    private ArrayList<Missao> missoes;
-
-    private Map<String, Set<String>> progressoUsuarios;
-
     private static MissaoController instancia;
+    private final MissaoDAO missaoDAO;
 
     // Construtor.
     private MissaoController() {
-        missoes = new ArrayList<>();
-        progressoUsuarios = new HashMap<>();
-
+        missaoDAO = new MissaoDAO();
         cadastrarMissoesIniciais();
     }
 
-    // Método READ - Consulta e informa dados.
-    public static MissaoController getInstancia() {
+    // Método utilizado para obter a instância única do controlador.
+    public static synchronized MissaoController getInstancia() {
         if (instancia == null) {
             instancia = new MissaoController();
         }
@@ -35,148 +27,90 @@ public class MissaoController {
         return instancia;
     }
 
-    // Método CREATE - Cadastra ou registra informações.
+    // Método CREATE - Cadastra missões iniciais.
     private void cadastrarMissoesIniciais() {
-        missoes.add(new Missao(
-            "missao-001",
-            "ufg-samambaia",
-            "biblioteca-central",
-            "Conhecimento em movimento",
-            "Visite a Biblioteca Central e descubra um novo espaço de aprendizado.",
-            50
-        ));
+        Missao[] iniciais = {
+            new Missao("missao-001", "ufg-samambaia", "biblioteca-central",
+                "Conhecimento em movimento", "Visite a Biblioteca Central e descubra um novo espaço de aprendizado.", 50),
+            new Missao("missao-002", "ufg-samambaia", "restaurante-universitario",
+                "Pausa para recarregar", "Conheça o Restaurante Universitário e explore um dos espaços de convivência do campus.", 30),
+            new Missao("missao-003", "ufg-samambaia", "reitoria",
+                "Onde tudo se conecta", "Visite a Reitoria e conheça um pouco mais sobre a administração da universidade.", 40),
+            new Missao("missao-004", "ufg-samambaia", "centro-convivencia",
+                "Encontro no campus", "Explore o Centro de Convivência e descubra um espaço de interação universitária.", 30)
+        };
 
-        missoes.add(new Missao(
-            "missao-002",
-            "ufg-samambaia",
-            "restaurante-universitario",
-            "Pausa para recarregar",
-            "Conheça o Restaurante Universitário e explore um dos espaços de convivência do campus.",
-            30
-        ));
-
-        missoes.add(new Missao(
-            "missao-003",
-            "ufg-samambaia",
-            "reitoria",
-            "Onde tudo se conecta",
-            "Visite a Reitoria e conheça um pouco mais sobre a administração da universidade.",
-            40
-        ));
-
-        missoes.add(new Missao(
-            "missao-004",
-            "ufg-samambaia",
-            "centro-convivencia",
-            "Encontro no campus",
-            "Explore o Centro de Convivência e descubra um espaço de interação universitária.",
-            30
-        ));
+        for (Missao missao : iniciais) {
+            if (missaoDAO.buscarPorId(missao.getId()) == null && !missaoDAO.salvar(missao)) {
+                throw new IllegalStateException(
+                    "Não foi possível cadastrar a missão inicial: " + missao.getTitulo()
+                );
+            }
+        }
     }
 
-    // Método CREATE - Cadastra ou registra informações.
+    // Método CREATE - Cadastra missões.
     public boolean cadastrarMissao(Missao missao) {
-        if (missao == null || buscarMissaoPorId(missao.getId()) != null) {
+        if (missao == null || missao.getId() == null || missaoDAO.buscarPorId(missao.getId()) != null) {
             return false;
         }
 
-        missoes.add(missao);
+        if (!missaoDAO.salvar(missao)) {
+            throw new IllegalStateException("Não foi possível salvar a missão no banco de dados.");
+        }
 
         return true;
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa missões.
     public ArrayList<Missao> listarMissoes() {
-        return new ArrayList<>(missoes);
+        return missaoDAO.listarTodas();
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa missões vinculadas ao campus.
     public ArrayList<Missao> listarMissoesDoCampus(String campusId) {
-        ArrayList<Missao> resultado = new ArrayList<>();
-
-        for (Missao missao : missoes) {
-            if (missao.getCampusId().equals(campusId)) {
-                resultado.add(missao);
-            }
-        }
-
-        return resultado;
+        return missaoDAO.listarPorCampus(campusId);
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa missões pelo id.
     public Missao buscarMissaoPorId(String id) {
-        for (Missao missao : missoes) {
-            if (missao.getId().equals(id)) {
-                return missao;
-            }
-        }
-
-        return null;
+        return missaoDAO.buscarPorId(id);
     }
 
-    // Método CREATE - Cadastra ou registra informações.
+    // Método UPDATE - Registra a conclusão de missões.
     public boolean concluirMissao(Usuario usuario, String missaoId) {
-        if (usuario == null || missaoId == null || buscarMissaoPorId(missaoId) == null) {
+        if (usuario == null || usuario.getEmail() == null || usuario.getEmail().isBlank()
+                || missaoId == null || missaoDAO.buscarPorId(missaoId) == null) {
             return false;
         }
 
-        String email = usuario.getEmail();
-
-        if (email == null || email.trim().isEmpty()) {
-            return false;
-        }
-
-        String emailNormalizado = email.toLowerCase();
-        Set<String> concluidas = progressoUsuarios.get(emailNormalizado);
-
-        if (concluidas == null) {
-            concluidas = new HashSet<>();
-            progressoUsuarios.put(emailNormalizado, concluidas);
-        }
-
-        return concluidas.add(missaoId);
+        return missaoDAO.concluir(missaoId, usuario.getEmail().trim());
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Verifica se o usuário já concluiu missão.
     public boolean missaoFoiConcluida(Usuario usuario, String missaoId) {
-        if (usuario == null || usuario.getEmail() == null) {
+        if (usuario == null || usuario.getEmail() == null || missaoId == null) {
             return false;
         }
 
-        Set<String> concluidas = progressoUsuarios.get(
-            usuario.getEmail().toLowerCase()
-        );
-
-        return concluidas != null && concluidas.contains(missaoId);
+        return missaoDAO.foiConcluida(missaoId, usuario.getEmail().trim());
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa a quantidade de pontos acumulados pelo usuário.
     public int calcularPontos(Usuario usuario) {
         if (usuario == null || usuario.getEmail() == null) {
             return 0;
         }
 
-        int total = 0;
-
-        for (Missao missao : missoes) {
-            if (missaoFoiConcluida(usuario, missao.getId())) {
-                total += missao.getRecompensa();
-            }
-        }
-
-        return total;
+        return missaoDAO.calcularPontos(usuario.getEmail().trim());
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa quantas missões foram concluídas pelo usuário.
     public int contarMissoesConcluidas(Usuario usuario) {
         if (usuario == null || usuario.getEmail() == null) {
             return 0;
         }
 
-        Set<String> concluidas = progressoUsuarios.get(
-            usuario.getEmail().toLowerCase()
-        );
-
-        return concluidas == null ? 0 : concluidas.size();
+        return missaoDAO.contarConcluidas(usuario.getEmail().trim());
     }
 }

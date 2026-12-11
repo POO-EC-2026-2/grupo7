@@ -1,117 +1,97 @@
-package Controller;
+package src.Controller;
 
-import Model.MaterialEstudo;
-import Model.MaterialEstudo.Tipo;
+import src.Model.MaterialEstudo;
+import src.Model.MaterialEstudo.Tipo;
+import src.Model.MaterialEstudoDAO;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
-// Classe de controle dos materiais de estudo.
+// Classe de controle dos materiais de estudo e das operações de acesso aos dados.
 public class MaterialEstudoController {
     // Atributos.
     private static final MaterialEstudoController instancia = new MaterialEstudoController();
-
-    private final List<MaterialEstudo> materiais = new ArrayList<>();
+    private final MaterialEstudoDAO dao;
 
     // Construtor.
     private MaterialEstudoController() {
+        dao = new MaterialEstudoDAO();
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método utilizado para obter a instância única do controlador.
     public static MaterialEstudoController getInstancia() {
         return instancia;
     }
 
-    // Método CREATE - Cadastra ou registra informações.
-    public MaterialEstudo cadastrar(String autorEmail, String autorNome, String titulo, String descricao, String disciplina, Tipo tipo, String link) {
+    // Método CREATE - Cadastra materiais de estudo.
+    public MaterialEstudo cadastrar(String autorEmail, String autorNome, String titulo, String descricao,
+                                    String disciplina, Tipo tipo, String link) {
         validarDados(autorEmail, autorNome, titulo, disciplina, tipo);
 
-        MaterialEstudo material = new MaterialEstudo(autorEmail.trim(), autorNome.trim(), titulo.trim(), limpar(descricao), disciplina.trim(), tipo, limpar(link));
+        MaterialEstudo material = new MaterialEstudo(
+            autorEmail.trim(),
+            autorNome.trim(),
+            titulo.trim(),
+            limpar(descricao),
+            disciplina.trim(),
+            tipo,
+            limpar(link)
+        );
 
-        materiais.add(material);
+        if (!dao.salvar(material)) {
+            throw new IllegalStateException(
+                "Não foi possível salvar o material no banco de dados. Verifique se o usuário está cadastrado."
+            );
+        }
 
         return material;
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa materiais de estudo.
     public List<MaterialEstudo> listarTodos() {
-        List<MaterialEstudo> resultado = new ArrayList<>(materiais);
-        ordenarPorData(resultado);
-        return resultado;
+        return dao.listarTodos();
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa materiais de estudo pelo id.
     public MaterialEstudo buscarPorId(String id) {
-        if (id == null) {
-            return null;
-        }
-
-        for (MaterialEstudo material : materiais) {
-            if (material.getId().equals(id)) {
-                return material;
-            }
-        }
-
-        return null;
+        return dao.buscarPorId(id);
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Pesquisa materiais de estudo.
     public List<MaterialEstudo> pesquisar(String busca, String disciplina, Tipo tipo) {
-        String termo = busca == null ? "" : busca.trim().toLowerCase(Locale.ROOT);
-        String disciplinaFiltro = disciplina == null ? "" : disciplina.trim().toLowerCase(Locale.ROOT);
-        List<MaterialEstudo> resultado = new ArrayList<>();
-
-        for (MaterialEstudo material : materiais) {
-            boolean correspondeBusca = termo.isEmpty()
-                    || material.getTitulo().toLowerCase(Locale.ROOT).contains(termo)
-                    || material.getDisciplina().toLowerCase(Locale.ROOT).contains(termo);
-            boolean correspondeDisciplina = disciplinaFiltro.isEmpty()
-                    || material.getDisciplina().toLowerCase(Locale.ROOT).equals(disciplinaFiltro);
-            boolean correspondeTipo = tipo == null || material.getTipo() == tipo;
-
-            if (correspondeBusca && correspondeDisciplina && correspondeTipo) {
-                resultado.add(material);
-            }
-        }
-
-        ordenarPorData(resultado);
-        return resultado;
+        return dao.pesquisar(busca, disciplina, tipo);
     }
 
-    // Método auxiliar.
-    private void ordenarPorData(List<MaterialEstudo> lista) {
-        for (int i = 0; i < lista.size(); i++) {
-            for (int j = i + 1; j < lista.size(); j++) {
-                if (lista.get(j).getDataCriacao().isAfter(lista.get(i).getDataCriacao())) {
-                    MaterialEstudo temporario = lista.get(i);
-                    lista.set(i, lista.get(j));
-                    lista.set(j, temporario);
-                }
-            }
-        }
-    }
-
-    // Método UPDATE - Atualiza informações.
-    public boolean editar(String id, String emailUsuario, String titulo, String descricao, String disciplina, Tipo tipo, String link) {
+    // Método UPDATE - Atualiza materiais de estudo.
+    public boolean editar(String id, String emailUsuario, String titulo, String descricao,
+                          String disciplina, Tipo tipo, String link) {
         MaterialEstudo material = buscarPorId(id);
 
         if (material == null) {
             return false;
         }
 
-        if (!material.getAutorEmail().equalsIgnoreCase(emailUsuario)) {
+        if (emailUsuario == null || !material.getAutorEmail().equalsIgnoreCase(emailUsuario)) {
             throw new IllegalStateException("Somente o autor pode editar este material.");
         }
 
         validarDados(emailUsuario, material.getAutorNome(), titulo, disciplina, tipo);
 
-        material.atualizarDados(titulo.trim(), limpar(descricao), disciplina.trim(), tipo, limpar(link));
+        material.atualizarDados(
+            titulo.trim(),
+            limpar(descricao),
+            disciplina.trim(),
+            tipo,
+            limpar(link)
+        );
+
+        if (!dao.atualizar(material)) {
+            throw new IllegalStateException("Não foi possível atualizar o material no banco de dados.");
+        }
 
         return true;
     }
 
-    // Método DELETE - Exclui ou remove informações.
+    // Método DELETE - Exclui materiais de estudo.
     public boolean excluir(String id, String emailUsuario) {
         MaterialEstudo material = buscarPorId(id);
 
@@ -119,22 +99,27 @@ public class MaterialEstudoController {
             return false;
         }
 
-        if (!material.getAutorEmail().equalsIgnoreCase(emailUsuario)) {
+        if (emailUsuario == null || !material.getAutorEmail().equalsIgnoreCase(emailUsuario)) {
             throw new IllegalStateException("Somente o autor pode excluir este material.");
         }
 
-        materiais.remove(material);
+        if (!dao.excluir(id, emailUsuario)) {
+            throw new IllegalStateException("Não foi possível excluir o material do banco de dados.");
+        }
+
         return true;
     }
 
-    // Método auxiliar.
+    // Método auxiliar - Valida os campos obrigatórios utilizados no cadastro e na edição.
     private void validarDados(String email, String nome, String titulo, String disciplina, Tipo tipo) {
-        if (email == null || email.isBlank() || nome == null || nome.isBlank() || titulo == null || titulo.isBlank() || disciplina == null || disciplina.isBlank() || tipo == null) {
+        if (email == null || email.isBlank() || nome == null || nome.isBlank()
+                || titulo == null || titulo.isBlank() || disciplina == null
+                || disciplina.isBlank() || tipo == null) {
             throw new IllegalArgumentException("Preencha os campos obrigatórios.");
         }
     }
 
-    // Método auxiliar.
+    // Método auxiliar - Remove espaços no início e no fim e substitui valores nulos por texto vazio.
     private String limpar(String valor) {
         return valor == null ? "" : valor.trim();
     }

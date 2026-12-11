@@ -1,6 +1,6 @@
-package Controller;
+package src.Controller;
 
-import Model.Campeonato;
+import src.Model.Campeonato;
 
 import java.util.ArrayList;
 import java.util.List;

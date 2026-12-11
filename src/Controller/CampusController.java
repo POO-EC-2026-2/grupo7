@@ -1,6 +1,6 @@
-package Controller;
+package src.Controller;
 
-import Model.Campus;
+import src.Model.Campus;
 
 import java.util.ArrayList;
 
@@ -20,7 +20,7 @@ public class CampusController {
             "Universidade Federal de Goiás",
             "Campus Samambaia",
             "Campus localizado em Goiânia - GO.",
-            "/imagens/Mapa_Campus_Samambaia.png"
+            "/src/imagens/Mapa_Campus_Samambaia.png"
         );
 
         campi.add(campusUFG);

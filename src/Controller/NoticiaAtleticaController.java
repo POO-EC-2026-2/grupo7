@@ -1,6 +1,6 @@
-package Controller;
+package src.Controller;
 
-import Model.NoticiaAtletica;
+import src.Model.NoticiaAtletica;
 
 import java.util.ArrayList;
 import java.util.List;
