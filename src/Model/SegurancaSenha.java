@@ -1,4 +1,4 @@
-package Model;
+package src.Model;
 
 // Funcionalidades relacionadas a operações de digest criptográfico.
 import java.security.MessageDigest;
