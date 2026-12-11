@@ -1,4 +1,4 @@
-package Model;
+package src.Model;
 
 // Classe responsável por representar um ponto de interesse localizado em um campus.
 public class PontoInteresse {
