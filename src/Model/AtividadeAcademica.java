@@ -1,4 +1,4 @@
-package Model;
+package src.Model;
 
 // Classe da entidade atividade.
 public class AtividadeAcademica {
