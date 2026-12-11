@@ -32,6 +32,10 @@ Uma das principais partes que desenvolvi foi a estrutura de comunicação entre 
 | `EventoDAO.java` | Gerencia a persistência dos eventos e das relações entre eventos e participantes. |
 | `GrupoDAO.java` | Gerencia a persistência dos grupos e de seus respectivos membros. |
 | `PublicacaoDAO.java` | Realiza operações de criação, consulta, edição e exclusão das publicações. |
+| `CompromissoAcademicoDAO.java` | Gerencia a persistência dos compromissos pessoais e das sugestões de eventos acadêmicos, incluindo consultas, edições, aprovações e exclusões. |
+| `MissaoDAO.java` | Gerencia o armazenamento das missões e do progresso dos usuários, incluindo conclusões e pontuação. |
+| `MonitoriaDAO.java` | Implementa as operações de persistência das monitorias, incluindo cadastro, consulta, atualização e exclusão. |
+| `MaterialEstudoDAO.java` | Gerencia a persistência dos materiais de estudo, permitindo cadastro, consulta, pesquisa, atualização e exclusão. |
 | `SegurancaSenha.java` | Implementa mecanismos de geração de salt, hash e verificação de senhas utilizando PBKDF2. |
 
 Para desenvolver essa parte, utilizei SQLite, JDBC, `PreparedStatement` e o padrão DAO (*Data Access Object*), que permite separar as operações de acesso aos dados das demais responsabilidades da aplicação. Também trabalhei com operações CRUD, transações e relacionamentos entre tabelas, buscando manter a integridade das informações armazenadas.
@@ -73,14 +77,6 @@ Essa integração foi importante principalmente porque os controllers precisavam
 Também fiquei responsável pela elaboração do `README.md` do repositório. Nele, organizei informações sobre a proposta do CampusHub, seus objetivos, as tecnologias utilizadas, a estrutura do projeto e as instruções relevantes para sua compreensão.
 
 Procurei fazer com que o README funcionasse como uma apresentação inicial do projeto, permitindo que alguém que acessasse o repositório pela primeira vez conseguisse entender melhor o que estávamos desenvolvendo e como o sistema estava organizado. Considero essa documentação importante tanto para a comunicação entre os integrantes quanto para a apresentação do trabalho.
-
-### 2.4. Organização e padronização
-
-Além de implementar funcionalidades, também dediquei parte do meu trabalho à organização e à padronização dos arquivos Java, especialmente dos models e controllers.
-
-Procurei uniformizar a organização dos imports, comentários, atributos e métodos, além de manter uma divisão coerente das responsabilidades entre as classes. Essa preocupação surgiu da necessidade de manter o projeto organizado conforme ele crescia e recebia contribuições de diferentes integrantes.
-
-Meu objetivo foi facilitar a leitura, a manutenção e a integração do código, mantendo uma estrutura inspirada no padrão MVC.
 
 ## 3. Trabalho em equipe e organização do desenvolvimento
 
