@@ -1,0 +1,203 @@
+@startuml
+title CampusHub - Diagrama geral simplificado de classes
+
+left to right direction
+hide members
+hide circle
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+package "src.View" {
+class TelaPrincipalFX
+}
+
+package "src.Controller" {
+class TelaLoginController
+class TelaCadastroController
+class TelaPrincipalController
+class TelaPerfilController
+class TelaEventosController
+class TelaGruposController
+class TelaAcademicaController
+class TelaMuralController
+class TelaMonitoriasController
+class TelaMateriaisController
+class TelaAgendaController
+class TelaAtleticaController
+class TelaModalidadesController
+class TelaEquipesController
+class TelaCampeonatosController
+class TelaNoticiasAtleticaController
+class TelaMapaController
+
+class UsuarioController
+class EventoController
+class GrupoController
+class PublicacaoController
+class MonitoriaController
+class MaterialEstudoController
+class AgendaAcademicaController
+class AtleticaController
+class AtividadeAcademicaController
+class ModalidadeController
+class EquipeController
+class CampeonatoController
+class NoticiaAtleticaController
+class CampusController
+class MissaoController
+}
+
+package "src.Model" {
+class Usuario
+class Evento
+class Grupo
+class Publicacao
+class Monitoria
+class MaterialEstudo
+class CompromissoAcademico
+class Atletica
+class AtividadeAcademica
+class Modalidade
+class Equipe
+class Campeonato
+class NoticiaAtletica
+class Campus
+class PontoInteresse
+class Missao
+
+class UsuarioDAO
+class EventoDAO
+class GrupoDAO
+class PublicacaoDAO
+class MonitoriaDAO
+class MaterialEstudoDAO
+class CompromissoAcademicoDAO
+class MissaoDAO
+
+class BancoDados
+class ConexaoBanco
+class SegurancaSenha
+}
+
+' Inicialização da aplicação
+
+TelaPrincipalFX ..> BancoDados : inicializa
+TelaPrincipalFX ..> TelaLoginController : via FXML
+
+' Navegação principal entre telas
+
+TelaLoginController ..> TelaCadastroController : via FXML
+TelaLoginController ..> TelaPrincipalController : via FXML
+TelaPrincipalController ..> TelaPerfilController : via FXML
+TelaPrincipalController ..> TelaEventosController : via FXML
+TelaPrincipalController ..> TelaGruposController : via FXML
+TelaPrincipalController ..> TelaAcademicaController : via FXML
+TelaPrincipalController ..> TelaAtleticaController : via FXML
+TelaPrincipalController ..> TelaMapaController : via FXML
+
+TelaAcademicaController ..> TelaMuralController : via FXML
+TelaAcademicaController ..> TelaMonitoriasController : via FXML
+TelaAcademicaController ..> TelaMateriaisController : via FXML
+TelaAcademicaController ..> TelaAgendaController : via FXML
+
+TelaAtleticaController ..> TelaModalidadesController : via FXML
+TelaAtleticaController ..> TelaEquipesController : via FXML
+TelaAtleticaController ..> TelaCampeonatosController : via FXML
+TelaAtleticaController ..> TelaNoticiasAtleticaController : via FXML
+
+' Controllers das telas e lógica da aplicação
+
+TelaLoginController --> UsuarioController
+TelaCadastroController ..> TelaLoginController : acessa controller compartilhado
+TelaPerfilController ..> TelaLoginController : acessa sessão e controller
+TelaPerfilController --> Usuario
+
+TelaEventosController --> EventoController
+TelaGruposController --> GrupoController
+TelaMuralController --> PublicacaoController
+TelaMonitoriasController --> MonitoriaController
+TelaMateriaisController --> MaterialEstudoController
+TelaAgendaController --> AgendaAcademicaController
+TelaModalidadesController --> ModalidadeController
+TelaEquipesController --> EquipeController
+TelaCampeonatosController --> CampeonatoController
+TelaNoticiasAtleticaController --> NoticiaAtleticaController
+TelaMapaController --> MissaoController
+TelaMapaController --> PontoInteresse
+
+' Controllers que utilizam DAOs
+
+UsuarioController --> UsuarioDAO
+EventoController --> EventoDAO
+GrupoController --> GrupoDAO
+PublicacaoController --> PublicacaoDAO
+MonitoriaController --> MonitoriaDAO
+MaterialEstudoController --> MaterialEstudoDAO
+AgendaAcademicaController --> CompromissoAcademicoDAO
+MissaoController --> MissaoDAO
+
+' Entidades utilizadas pelos Controllers
+
+UsuarioController ..> Usuario
+EventoController ..> Evento
+GrupoController ..> Grupo
+PublicacaoController ..> Publicacao
+MonitoriaController ..> Monitoria
+MaterialEstudoController ..> MaterialEstudo
+AgendaAcademicaController ..> CompromissoAcademico
+MissaoController ..> Missao
+MissaoController ..> Usuario
+
+' Controllers que mantêm dados em memória
+
+AtleticaController --> Atletica
+AtividadeAcademicaController --> AtividadeAcademica
+ModalidadeController --> Modalidade
+EquipeController --> Equipe
+CampeonatoController --> Campeonato
+NoticiaAtleticaController --> NoticiaAtletica
+CampusController --> Campus
+
+' Relações entre entidades
+
+Evento --> Usuario : criador e participantes
+Grupo --> Usuario : criador e participantes
+
+' DAOs e entidades
+
+UsuarioDAO ..> Usuario
+EventoDAO ..> Evento
+GrupoDAO ..> Grupo
+PublicacaoDAO ..> Publicacao
+MonitoriaDAO ..> Monitoria
+MaterialEstudoDAO ..> MaterialEstudo
+CompromissoAcademicoDAO ..> CompromissoAcademico
+MissaoDAO ..> Missao
+
+EventoDAO --> UsuarioDAO
+GrupoDAO --> UsuarioDAO
+
+' Conexão com o banco de dados
+
+UsuarioDAO ..> ConexaoBanco
+EventoDAO ..> ConexaoBanco
+GrupoDAO ..> ConexaoBanco
+PublicacaoDAO ..> ConexaoBanco
+MonitoriaDAO ..> ConexaoBanco
+MaterialEstudoDAO ..> ConexaoBanco
+CompromissoAcademicoDAO ..> ConexaoBanco
+MissaoDAO ..> ConexaoBanco
+BancoDados ..> ConexaoBanco
+
+' Segurança das senhas
+
+UsuarioDAO ..> SegurancaSenha
+
+legend bottom
+Seta contínua: mantém referência à classe.
+Seta tracejada: utiliza a classe.
+"via FXML": navegação indireta pelo carregamento da tela.
+endlegend
+
+@enduml
