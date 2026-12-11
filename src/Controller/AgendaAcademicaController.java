@@ -1,210 +1,138 @@
-package Controller;
+package src.Controller;
 
-import Model.CompromissoAcademico;
-import Model.CompromissoAcademico.Categoria;
-import Model.CompromissoAcademico.Status;
-import Model.CompromissoAcademico.Tipo;
+import src.Model.CompromissoAcademico;
+import src.Model.CompromissoAcademico.Categoria;
+import src.Model.CompromissoAcademico.Status;
+import src.Model.CompromissoAcademico.Tipo;
+import src.Model.CompromissoAcademicoDAO;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
-// Classe de controle dos compromissos e eventos da agenda acadêmica.
+// Classe de controle dos compromissos pessoais e das sugestões de eventos da agenda acadêmica.
 public class AgendaAcademicaController {
     // Atributos.
     private static final AgendaAcademicaController instancia = new AgendaAcademicaController();
-
-    private final List<CompromissoAcademico> compromissos = new ArrayList<>();
+    private final CompromissoAcademicoDAO compromissoDAO = new CompromissoAcademicoDAO();
 
     // Construtor.
     private AgendaAcademicaController() {
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método utilizado para obter a instância única do controlador.
     public static AgendaAcademicaController getInstancia() {
         return instancia;
     }
 
-    // Método CREATE - Cadastra ou registra informações.
-    public CompromissoAcademico cadastrarCompromissoPessoal(String email, String nome, String titulo, String descricao, LocalDateTime inicio, LocalDateTime fim, String local, Categoria categoria) {
+    // Método CREATE - Cadastra compromissos.
+    public CompromissoAcademico cadastrarCompromissoPessoal(String email, String nome, String titulo,
+                                                            String descricao, LocalDateTime inicio, LocalDateTime fim,
+                                                            String local, Categoria categoria) {
         validarDados(email, nome, titulo, inicio, fim, categoria);
 
         CompromissoAcademico compromisso = new CompromissoAcademico(email, nome, Tipo.PESSOAL, titulo, descricao, inicio, fim, local, categoria);
 
-        compromissos.add(compromisso);
+        if (!compromissoDAO.salvar(compromisso)) {
+            throw new IllegalStateException("Não foi possível salvar o compromisso no banco de dados.");
+        }
 
         return compromisso;
     }
 
-    // Método CREATE - Cadastra ou registra informações.
-    public CompromissoAcademico sugerirEventoAcademico(String email, String nome, String titulo, String descricao, LocalDateTime inicio, LocalDateTime fim, String local, Categoria categoria) {
+    // Método CREATE - Cadastra sugestões.
+    public CompromissoAcademico sugerirEventoAcademico(String email, String nome, String titulo,
+                                                       String descricao, LocalDateTime inicio, LocalDateTime fim,
+                                                       String local, Categoria categoria) {
         validarDados(email, nome, titulo, inicio, fim, categoria);
 
         CompromissoAcademico evento = new CompromissoAcademico(email, nome, Tipo.EVENTO_ACADEMICO, titulo, descricao, inicio, fim, local, categoria);
 
-        compromissos.add(evento);
+        if (!compromissoDAO.salvar(evento)) {
+            throw new IllegalStateException("Não foi possível salvar a sugestão no banco de dados.");
+        }
 
         return evento;
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa compromissos.
     public List<CompromissoAcademico> listarAgendaUsuario(String email) {
-        List<CompromissoAcademico> resultado = new ArrayList<>();
-
-        for (CompromissoAcademico c : compromissos) {
-            boolean compromissoPessoal = c.getTipo() == Tipo.PESSOAL && c.getCriadorEmail().equalsIgnoreCase(email);
-
-            boolean eventoPublico = c.getTipo() == Tipo.EVENTO_ACADEMICO && c.getStatus() == Status.APROVADO;
-
-            if (compromissoPessoal || eventoPublico) {
-                resultado.add(c);
-            }
-        }
-
-        // Organiza os compromissos pelo horário de início.
-        for (int i = 0; i < resultado.size(); i++) {
-            for (int j = i + 1; j < resultado.size(); j++) {
-                if (resultado.get(j).getInicio().isBefore(resultado.get(i).getInicio())) {
-                    CompromissoAcademico temporario = resultado.get(i);
-                    resultado.set(i, resultado.get(j));
-                    resultado.set(j, temporario);
-                }
-            }
-        }
-
-        return resultado;
+        return compromissoDAO.listarAgendaUsuario(email);
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa sugestões pendentes.
     public List<CompromissoAcademico> listarSugestoesPendentes() {
-        List<CompromissoAcademico> resultado = new ArrayList<>();
-
-        for (CompromissoAcademico c : compromissos) {
-            if (c.getTipo() == Tipo.EVENTO_ACADEMICO && c.getStatus() == Status.PENDENTE) {
-
-                resultado.add(c);
-            }
-        }
-
-        // Mantém as sugestões mais antigas primeiro.
-        for (int i = 0; i < resultado.size(); i++) {
-            for (int j = i + 1; j < resultado.size(); j++) {
-                if (resultado.get(j).getDataCriacao().isBefore(resultado.get(i).getDataCriacao())) {
-                    CompromissoAcademico temporario = resultado.get(i);
-                    resultado.set(i, resultado.get(j));
-                    resultado.set(j, temporario);
-                }
-            }
-        }
-
-        return resultado;
+        return compromissoDAO.listarSugestoesPendentes();
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa sugestões do usuário.
     public List<CompromissoAcademico> listarMinhasSugestoes(String email) {
-        List<CompromissoAcademico> resultado = new ArrayList<>();
-
-        for (CompromissoAcademico c : compromissos) {
-            if (c.getTipo() == Tipo.EVENTO_ACADEMICO && c.getCriadorEmail().equalsIgnoreCase(email)) {
-
-                resultado.add(c);
-            }
-        }
-
-        // Mostra primeiro as sugestões mais recentes do usuário.
-        for (int i = 0; i < resultado.size(); i++) {
-            for (int j = i + 1; j < resultado.size(); j++) {
-                if (resultado.get(j).getDataCriacao().isAfter(resultado.get(i).getDataCriacao())) {
-                    CompromissoAcademico temporario = resultado.get(i);
-                    resultado.set(i, resultado.get(j));
-                    resultado.set(j, temporario);
-                }
-            }
-        }
-
-        return resultado;
+        return compromissoDAO.listarMinhasSugestoes(email);
     }
 
-    // Método READ - Consulta e informa dados.
+    // Método READ - Consulta e informa compromissos pelo id.
     public CompromissoAcademico buscarPorId(String id) {
-        for (CompromissoAcademico c : compromissos) {
-            if (c.getId().equals(id)) {
-                return c;
-            }
-        }
-
-        return null;
+        return compromissoDAO.buscarPorId(id);
     }
 
-    // Método UPDATE - Atualiza informações.
-    public boolean editar(String id, String email, String titulo, String descricao, LocalDateTime inicio, LocalDateTime fim, String local, Categoria categoria) {
-        CompromissoAcademico c = buscarPorId(id);
+    // Método UPDATE - Atualiza compromissos.
+    public boolean editar(String id, String email, String titulo, String descricao,
+                          LocalDateTime inicio, LocalDateTime fim, String local, Categoria categoria) {
+        CompromissoAcademico compromisso = compromissoDAO.buscarPorId(id);
 
-        if (c == null || !ehCriador(c, email)) {
+        if (compromisso == null || !ehCriador(compromisso, email)) {
             return false;
         }
 
-        validarDados(email, c.getCriadorNome(), titulo, inicio, fim, categoria);
+        validarDados(email, compromisso.getCriadorNome(), titulo, inicio, fim, categoria);
 
-        c.atualizarDados(titulo, descricao, inicio, fim, local, categoria);
+        compromisso.atualizarDados(titulo, descricao, inicio, fim, local, categoria);
 
-        if (c.getTipo() == Tipo.EVENTO_ACADEMICO) {
-            c.voltarParaPendente();
+        if (compromisso.getTipo() == Tipo.EVENTO_ACADEMICO) {
+            compromisso.voltarParaPendente();
         }
 
-        return true;
+        return compromissoDAO.atualizar(compromisso);
     }
 
-    // Método CREATE - Cadastra ou registra informações.
+    // Método UPDATE - Aprova sugestões pendentes.
     public boolean aprovarEvento(String id, String emailAprovador) {
-        CompromissoAcademico c = buscarPorId(id);
-
-        if (c == null || c.getTipo() != Tipo.EVENTO_ACADEMICO || c.getStatus() != Status.PENDENTE) {
-
-            return false;
-        }
-
         if (emailAprovador == null || emailAprovador.isBlank()) {
             return false;
         }
 
-        c.aprovar(emailAprovador);
+        CompromissoAcademico compromisso = compromissoDAO.buscarPorId(id);
 
-        return true;
+        if (compromisso == null || compromisso.getTipo() != Tipo.EVENTO_ACADEMICO || compromisso.getStatus() != Status.PENDENTE) {
+            return false;
+        }
+
+        return compromissoDAO.atualizarStatus(id, Status.APROVADO, emailAprovador);
     }
 
-    // Método CREATE - Cadastra ou registra informações.
+    // Método UPDATE - Rejeita sugestões pendentes.
     public boolean rejeitarEvento(String id) {
-        CompromissoAcademico c = buscarPorId(id);
+        CompromissoAcademico compromisso = compromissoDAO.buscarPorId(id);
 
-        if (c == null || c.getTipo() != Tipo.EVENTO_ACADEMICO || c.getStatus() != Status.PENDENTE) {
-
+        if (compromisso == null || compromisso.getTipo() != Tipo.EVENTO_ACADEMICO || compromisso.getStatus() != Status.PENDENTE) {
             return false;
         }
 
-        c.rejeitar();
-
-        return true;
+        return compromissoDAO.atualizarStatus(id, Status.REJEITADO, null);
     }
 
-    // Método DELETE - Exclui ou remove informações.
+    // Método DELETE - Exclui compromissos.
     public boolean excluir(String id, String email) {
-        CompromissoAcademico c = buscarPorId(id);
-
-        if (c == null || !ehCriador(c, email)) {
-            return false;
-        }
-
-        return compromissos.remove(c);
+        return compromissoDAO.excluir(id, email);
     }
 
-    // Método auxiliar.
-    private boolean ehCriador(CompromissoAcademico c, String email) {
-        return email != null && c.getCriadorEmail().equalsIgnoreCase(email);
+    // Método auxiliar - Verifica se o email informado corresponde ao criador do compromisso.
+    private boolean ehCriador(CompromissoAcademico compromisso, String email) {
+        return email != null && compromisso.getCriadorEmail() != null && compromisso.getCriadorEmail().equalsIgnoreCase(email);
     }
 
-    // Método auxiliar.
-    private void validarDados(String email, String nome, String titulo, LocalDateTime inicio, LocalDateTime fim, Categoria categoria) {
+    // Método auxiliar - Valida os dados obrigatórios e a ordem cronológica do compromisso.
+    private void validarDados(String email, String nome, String titulo, LocalDateTime inicio,
+                              LocalDateTime fim, Categoria categoria) {
         if (email == null || email.isBlank() || nome == null || nome.isBlank() || titulo == null || titulo.isBlank() || inicio == null || categoria == null) {
             throw new IllegalArgumentException("Preencha os campos obrigatórios.");
         }
