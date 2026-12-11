@@ -1,4 +1,4 @@
-package Model;
+package src.Model;
 
 // Classe responsável por representar um campus universitário e suas informações.
 public class Campus {
