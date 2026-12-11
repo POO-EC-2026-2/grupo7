@@ -112,56 +112,48 @@ Nem todas essas integrações estão concluídas. A situação efetiva de cada m
 
 ## 5. Módulos e estado atual de implementação
 
-A tabela diferencia os recursos que possuem operações conectadas ao banco SQLite daqueles que trabalham com coleções em memória ou possuem caráter demonstrativo.
+A versão atual contém DAOs para usuários, publicações, eventos, grupos, monitorias, materiais de estudo, compromissos acadêmicos e missões. Portanto, além dos módulos que já possuíam persistência, os recursos acadêmicos e de gamificação passaram a contar com classes de acesso ao SQLite.
 
-| Módulo | Funcionalidade proposta | Situação observada no código |
+| Módulo | Funcionalidade | Implementação observada nesta versão |
 |---|---|---|
-| **Cadastro e login** | Criar conta e autenticar estudantes | Implementado com persistência SQLite; há geração e verificação de hash e salt de senha. |
-| **Perfil** | Consultar e atualizar informações do estudante | Há operações de consulta e atualização persistidas. A foto é referenciada por caminho de arquivo. |
-| **Mural acadêmico** | Criar, consultar, editar e excluir publicações | CRUD conectado ao SQLite por `PublicacaoDAO`. |
-| **Eventos** | Criar, consultar, editar, excluir e participar de eventos | CRUD e operações de participação conectados ao SQLite por `EventoDAO`. |
-| **Grupos** | Criar comunidades e gerenciar membros | CRUD e operações de entrada e saída conectados ao SQLite por `GrupoDAO`. |
-| **Monitorias** | Divulgar e consultar oportunidades de monitoria | Controller e modelo presentes; operações mantidas em memória, sem DAO persistente identificado. |
-| **Materiais de estudo** | Compartilhar materiais por disciplina e tipo | Controller e modelo presentes; operações mantidas em memória, sem DAO persistente identificado. |
-| **Agenda acadêmica** | Organizar compromissos e sugestões acadêmicas | Controller e modelo presentes; dados mantidos em memória, sem persistência SQLite identificada. |
-| **Atividades acadêmicas** | Cadastrar e gerenciar atividades acadêmicas | Controller e modelo presentes; operações em memória. |
-| **Atlética** | Apresentar informações da atlética | Estruturas de modelo e controller presentes; operações em memória. |
-| **Modalidades** | Consultar e filtrar modalidades esportivas | Controller e modelo presentes; operações em memória. |
-| **Equipes** | Consultar e filtrar equipes | Controller e modelo presentes; operações em memória. |
-| **Campeonatos** | Consultar e filtrar campeonatos | Controller e modelo presentes; operações em memória. |
-| **Notícias da atlética** | Consultar e filtrar notícias | Controller e modelo presentes; operações em memória. |
-| **Mapa universitário** | Representar campi e pontos de interesse | Há telas, modelos e controllers para campus e pontos de interesse; não foi identificada persistência SQLite para esse módulo. |
-| **Missões** | Representar missões e progresso de exploração do campus | Há modelo e controller com operações de conclusão e pontuação; dados mantidos em memória. |
-| **Mensagens** | Comunicação entre estudantes | Não há sistema de mensagens entre usuários implementado. |
-| **Notificações** | Alertas sobre atividades e interações | Não há sistema de notificações integrado implementado. |
+| **Cadastro e login** | Criar conta e autenticar estudantes | Persistência SQLite por `UsuarioDAO`; hash e salt de senha por `SegurancaSenha`. |
+| **Perfil** | Consultar e atualizar informações do estudante | Consulta e atualização persistidas por `UsuarioDAO`; foto referenciada por caminho de arquivo. |
+| **Mural acadêmico** | Criar, consultar, editar e excluir publicações | CRUD SQLite por `PublicacaoDAO`. |
+| **Eventos** | Criar, consultar, editar, excluir e gerenciar participantes | Persistência por `EventoDAO`, incluindo inscrições e cancelamentos. |
+| **Grupos** | Criar comunidades e gerenciar membros | Persistência por `GrupoDAO`, incluindo entrada e saída de membros. |
+| **Monitorias** | Divulgar, consultar e gerenciar oportunidades | DAO próprio (`MonitoriaDAO`) para operações SQLite. |
+| **Materiais de estudo** | Compartilhar e consultar materiais | DAO próprio (`MaterialEstudoDAO`) para operações SQLite. |
+| **Agenda acadêmica** | Organizar compromissos pessoais e acadêmicos | `CompromissoAcademicoDAO` para persistência de compromissos. |
+| **Atividades acadêmicas** | Cadastrar e gerenciar atividades | Model e controller presentes; não há DAO específico identificado nesta versão. |
+| **Atlética** | Apresentar informações da atlética | Model e controller presentes; não há DAO específico identificado. |
+| **Modalidades, equipes e campeonatos** | Consultar e filtrar modalidades esportivas, equipes e campeonatos | Models e controllers presentes; não há DAOs específicos identificados. |
+| **Notícias da atlética** | Consultar e filtrar notícias | Model e controller presentes; não há DAO específico identificado. |
+| **Mapa universitário** | Representar campi e pontos de interesse | Models e controllers presentes; não há DAO específico identificado. |
+| **Missões** | Registrar missões concluídas e progresso | `MissaoDAO` para persistência de missões e conclusões por usuário. |
+| **Mensagens** | Comunicação entre estudantes | Não há sistema de mensagens entre usuários identificado. |
+| **Notificações** | Alertas sobre atividades e interações | Não há sistema integrado de notificações identificado. |
+
+A existência de um DAO indica uma camada de acesso a dados implementada, mas não significa que todos os fluxos de interface tenham sido validados em uso real. A seção de testes registra o alcance da validação documentada e suas limitações.
 
 ### 5.1. Cadastro, autenticação e perfil
 
-O cadastro utiliza informações como nome, e-mail, senha, universidade e curso. As operações de persistência e autenticação são realizadas por `UsuarioDAO`.
+O cadastro utiliza informações como nome, e-mail, senha, universidade e curso. `UsuarioDAO` realiza operações persistentes e registra os interesses associados ao usuário. `SegurancaSenha` utiliza salt aleatório e `PBKDF2WithHmacSHA256` para derivar e verificar o hash da senha.
 
-A classe `SegurancaSenha` implementa geração de salt aleatório e derivação de hash com `PBKDF2WithHmacSHA256`. Assim, o sistema não precisa armazenar a senha original em texto puro.
-
-O perfil permite consultar e atualizar informações cadastrais e interesses. A imagem de perfil é referenciada por um caminho de arquivo, o que significa que a disponibilidade da imagem depende também do arquivo existir no ambiente de execução.
+O perfil permite consultar e atualizar informações cadastrais e interesses. A imagem de perfil é referenciada por um caminho de arquivo, portanto sua disponibilidade depende da existência do arquivo no ambiente de execução.
 
 ### 5.2. Mural acadêmico
 
-O mural permite cadastrar, listar, consultar, editar e excluir publicações. As operações persistentes são concentradas em `PublicacaoDAO` e acionadas pelo respectivo controller.
+O mural permite cadastrar, listar, consultar, editar e excluir publicações. `PublicacaoDAO` concentra as operações SQL. As regras de autoria e as operações acionadas pela interface são coordenadas pelo controller correspondente.
 
-Cada publicação possui identificador, dados de autoria, título, conteúdo e datas de criação e atualização.
+### 5.3. Eventos e grupos
 
-### 5.3. Eventos
+`EventoDAO` gerencia os registros de eventos e a relação de participantes. `GrupoDAO` gerencia os grupos e a relação de membros. As tabelas associativas permitem registrar participação e associação de usuários sem duplicar o mesmo vínculo.
 
-O módulo permite cadastrar e consultar eventos, atualizar suas informações, removê-los e gerenciar a participação dos estudantes. A relação entre eventos e participantes é armazenada em uma tabela associativa própria.
+### 5.4. Recursos acadêmicos e missões
 
-### 5.4. Grupos
+Monitorias, materiais de estudo, compromissos acadêmicos e missões possuem DAOs próprios nesta versão: `MonitoriaDAO`, `MaterialEstudoDAO`, `CompromissoAcademicoDAO` e `MissaoDAO`. Esses componentes ampliam a persistência para além dos módulos iniciais de usuário, mural, eventos e grupos.
 
-Os grupos representam comunidades organizadas por interesses, cursos, projetos ou afinidades. É possível cadastrar, consultar, editar e excluir grupos, além de registrar a entrada e a saída de membros.
-
-### 5.5. Recursos acadêmicos e complementares
-
-Monitorias, materiais de estudo, agenda, atividades acadêmicas, atlética e seus submódulos, campus e missões possuem modelos e controladores próprios. Na versão analisada, essas estruturas trabalham com dados em memória, sem DAOs conectados ao banco SQLite.
-
-Isso permite demonstrar parte dos fluxos e das regras de interação, mas os dados dessas áreas não devem ser considerados persistentes entre execuções.
+Atividades acadêmicas, atlética, modalidades, equipes, campeonatos, notícias, campus e pontos de interesse possuem Models e Controllers, mas não foi identificado um DAO específico para essas áreas no código atual.
 
 ## 6. Tecnologias, bibliotecas e ferramentas
 
@@ -203,91 +195,109 @@ A configuração do projeto não utiliza Maven ou Gradle no estado atual do repo
 
 ## 7. Arquitetura e organização do código
 
-O projeto utiliza uma organização **inspirada no padrão MVC (Model-View-Controller)**, complementada por classes DAO para as operações de acesso ao banco.
+O projeto utiliza uma organização inspirada no padrão **MVC (Model-View-Controller)**, complementada por classes DAO para acesso ao banco de dados.
 
-A separação busca organizar as responsabilidades:
+- **Model:** entidades do domínio, classes de conexão, inicialização do banco, segurança e DAOs.
+- **View:** interfaces gráficas declaradas em FXML e a classe de inicialização JavaFX.
+- **Controller:** coordena interações da interface e operações dos módulos.
+- **DAO (Data Access Object):** concentra consultas e operações de persistência SQLite.
 
-- **Model:** representa entidades e dados manipulados pelo sistema.
-- **View:** contém as interfaces gráficas declaradas em FXML.
-- **Controller:** recebe interações da interface, coordena operações e atualiza a apresentação.
-- **DAO (Data Access Object):** concentra consultas e operações de persistência em classes específicas.
-
-A arquitetura está em evolução. Nem todas as responsabilidades estão completamente isoladas e alguns controllers coordenam diretamente operações e regras de seus módulos.
+Os pacotes declarados no código seguem a convenção `src.Model`, `src.Controller` e `src.View`. Os diretórios físicos correspondentes estão em `src/Model`, `src/Controller` e `src/View`.
 
 ### 7.1. Model
 
-Contém classes que representam entidades do domínio, por exemplo:
+O diretório `src/Model/` contém 27 classes:
 
-- `Usuario`
-- `Publicacao`
-- `Evento`
-- `Grupo`
-- `Monitoria`
-- `MaterialEstudo`
-- `CompromissoAcademico`
+**Entidades e infraestrutura**
 - `AtividadeAcademica`
 - `Atletica`
-- `Modalidade`
-- `Equipe`
+- `BancoDados`
 - `Campeonato`
 - `Campus`
-- `PontoInteresse`
+- `CompromissoAcademico`
+- `ConexaoBanco`
+- `Equipe`
+- `Evento`
+- `Grupo`
+- `MaterialEstudo`
 - `Missao`
+- `Modalidade`
+- `Monitoria`
+- `NoticiaAtletica`
+- `PontoInteresse`
+- `Publicacao`
+- `SegurancaSenha`
+- `Usuario`
 
-Também estão no pacote `Model` classes de conexão, inicialização do banco, segurança de senhas e DAOs.
+**Classes DAO**
+- `CompromissoAcademicoDAO`
+- `EventoDAO`
+- `GrupoDAO`
+- `MaterialEstudoDAO`
+- `MissaoDAO`
+- `MonitoriaDAO`
+- `PublicacaoDAO`
+- `UsuarioDAO`
 
 ### 7.2. View
 
-Contém os arquivos FXML que definem as telas da aplicação, como:
+O diretório `src/View/` contém `TelaPrincipalFX.java`, responsável por inicializar a aplicação JavaFX. As 17 interfaces FXML ficam na estrutura de recursos em `src/View/`:
 
-- `TelaLogin.fxml`
-- `TelaCadastro.fxml`
-- `TelaPrincipal.fxml`
-- `TelaPerfil.fxml`
-- `TelaMural.fxml`
-- `TelaEventos.fxml`
-- `TelaGrupos.fxml`
-- `TelaAgenda.fxml`
-- `TelaMonitorias.fxml`
-- `TelaMateriais.fxml`
-- `TelaAtletica.fxml`
-- `TelaMapa.fxml`
-
-A classe `TelaPrincipalFX.java` inicializa a aplicação JavaFX e carrega a tela de login.
+`TelaAcademica.fxml`, `TelaAgenda.fxml`, `TelaAtletica.fxml`, `TelaCadastro.fxml`, `TelaCampeonatos.fxml`, `TelaEquipes.fxml`, `TelaEventos.fxml`, `TelaGrupos.fxml`, `TelaLogin.fxml`, `TelaMapa.fxml`, `TelaMateriais.fxml`, `TelaModalidades.fxml`, `TelaMonitorias.fxml`, `TelaMural.fxml`, `TelaNoticiasAtletica.fxml`, `TelaPerfil.fxml` e `TelaPrincipal.fxml`.
 
 ### 7.3. Controller
 
-Contém controllers de telas e de funcionalidades. Alguns exemplos:
+O diretório `src/Controller/` contém 32 classes:
 
-- `TelaLoginController`
-- `TelaCadastroController`
-- `TelaPrincipalController`
-- `TelaPerfilController`
-- `TelaEventosController`
-- `TelaGruposController`
-- `TelaMuralController`
-- `UsuarioController`
+- `AgendaAcademicaController`
+- `AtividadeAcademicaController`
+- `AtleticaController`
+- `CampeonatoController`
+- `CampusController`
+- `EquipeController`
 - `EventoController`
 - `GrupoController`
-- `PublicacaoController`
-- `AgendaAcademicaController`
-- `MonitoriaController`
 - `MaterialEstudoController`
-- `CampusController`
 - `MissaoController`
+- `ModalidadeController`
+- `MonitoriaController`
+- `NoticiaAtleticaController`
+- `PublicacaoController`
+- `TelaAcademicaController`
+- `TelaAgendaController`
+- `TelaAtleticaController`
+- `TelaCadastroController`
+- `TelaCampeonatosController`
+- `TelaEquipesController`
+- `TelaEventosController`
+- `TelaGruposController`
+- `TelaLoginController`
+- `TelaMapaController`
+- `TelaMateriaisController`
+- `TelaModalidadesController`
+- `TelaMonitoriasController`
+- `TelaMuralController`
+- `TelaNoticiasAtleticaController`
+- `TelaPerfilController`
+- `TelaPrincipalController`
+- `UsuarioController`
 
-Os controllers de tela coordenam a interação com os elementos FXML. Os controllers de domínio concentram operações de cada funcionalidade.
+Os controllers de tela conectam os elementos FXML às ações disponíveis. Os controllers de domínio coordenam as operações específicas dos módulos.
 
 ### 7.4. DAO
 
-Os DAOs conectados ao SQLite são:
+A versão atual contém oito DAOs:
 
-- `UsuarioDAO`
-- `PublicacaoDAO`
-- `EventoDAO`
-- `GrupoDAO`
-
-Eles utilizam JDBC e comandos SQL parametrizados por `PreparedStatement`. A separação evita concentrar todas as consultas SQL diretamente nas telas.
+| DAO | Responsabilidade principal |
+|---|---|
+| `UsuarioDAO` | Cadastro, autenticação, consulta e atualização de usuários e interesses. |
+| `PublicacaoDAO` | Operações de persistência das publicações do mural. |
+| `EventoDAO` | Operações de eventos e participantes. |
+| `GrupoDAO` | Operações de grupos e membros. |
+| `MonitoriaDAO` | Persistência das monitorias acadêmicas. |
+| `MaterialEstudoDAO` | Persistência dos materiais de estudo. |
+| `CompromissoAcademicoDAO` | Persistência dos compromissos acadêmicos. |
+| `MissaoDAO` | Persistência das missões e de suas conclusões por usuário. |
 
 ### 7.5. Fluxo simplificado
 
@@ -300,7 +310,7 @@ View (JavaFX / FXML)
    v
 Controller
    |
-   +------> Model (entidades e dados)
+   +------> Model (entidades e regras)
    |
    v
 DAO
@@ -312,46 +322,49 @@ JDBC
 SQLite
 ```
 
-O fluxo de persistência aplica-se aos módulos que possuem DAO. Os módulos em memória não percorrem a etapa de acesso ao SQLite.
+Esse fluxo representa os módulos com persistência implementada. A existência de Models e Controllers sem DAO específico não implica persistência SQLite.
 
 ## 8. Banco de dados e persistência
 
-O CampusHub utiliza **SQLite** como banco de dados relacional local. A classe `ConexaoBanco` centraliza a criação de conexões JDBC, enquanto `BancoDados` inicializa as tabelas necessárias com comandos `CREATE TABLE IF NOT EXISTS`.
+O CampusHub utiliza **SQLite** como banco de dados relacional local. `ConexaoBanco` centraliza a abertura das conexões JDBC, enquanto `BancoDados` cria as tabelas necessárias com `CREATE TABLE IF NOT EXISTS`.
 
 ### 8.1. Tabelas criadas
 
+A inicialização do banco define 12 tabelas:
+
 | Tabela | Finalidade |
 |---|---|
-| `usuario` | Dados cadastrais, hash e salt da senha e caminho da foto de perfil. |
+| `usuario` | Dados cadastrais, hash e salt da senha e referência da foto de perfil. |
 | `usuario_interesse` | Interesses associados aos usuários. |
 | `publicacao` | Publicações do mural acadêmico. |
 | `evento` | Dados dos eventos. |
 | `evento_participante` | Relação entre eventos e usuários participantes. |
 | `grupo` | Dados dos grupos. |
 | `grupo_membro` | Relação entre grupos e usuários membros. |
+| `compromisso_academico` | Compromissos acadêmicos e pessoais. |
+| `missao` | Dados das missões disponíveis. |
+| `missao_concluida` | Registro das missões concluídas pelos usuários. |
+| `monitoria` | Oportunidades de monitoria. |
+| `material_estudo` | Materiais de estudo compartilhados. |
 
 ### 8.2. Relacionamentos
 
-As tabelas associativas `evento_participante` e `grupo_membro` representam relações muitos-para-muitos entre usuários e eventos ou grupos. Suas chaves primárias compostas evitam registrar duas vezes a mesma associação.
+As tabelas `evento_participante` e `grupo_membro` representam relações entre usuários e eventos ou grupos. `usuario_interesse` associa interesses aos usuários. `missao_concluida` registra a conclusão de missões por usuário.
 
-As chaves estrangeiras definem regras de integridade e ações de exclusão, como `ON DELETE CASCADE` para associações de participantes e membros e `ON DELETE SET NULL` para referências a organizadores e criadores.
-
-A tabela `publicacao` armazena `autor_email` e `autor_nome`, mas o esquema atual não declara uma chave estrangeira de `autor_email` para `usuario`.
+As tabelas de compromissos, monitorias, materiais e missões são manipuladas pelos DAOs correspondentes. As regras de integridade e as ações de exclusão devem ser observadas conforme as definições SQL em `BancoDados`.
 
 ### 8.3. Operações CRUD
 
-CRUD é a sigla para as quatro operações fundamentais de manipulação de dados:
+CRUD corresponde às operações fundamentais de manipulação de dados:
 
-| Operação | Significado | SQL comum | Exemplo no CampusHub |
+| Operação | Significado | SQL comum | Exemplos |
 |---|---|---|---|
-| **Create** | Criar registro | `INSERT` | Cadastrar usuário, publicação, evento ou grupo. |
-| **Read** | Consultar registros | `SELECT` | Listar publicações, buscar eventos ou consultar grupos. |
-| **Update** | Atualizar registro | `UPDATE` | Editar perfil, publicação, evento ou grupo. |
-| **Delete** | Excluir registro | `DELETE` | Remover publicação, evento ou grupo. |
+| **Create** | Criar registro | `INSERT` | Cadastrar usuários, publicações, eventos, grupos, monitorias, materiais e compromissos. |
+| **Read** | Consultar registros | `SELECT` | Listar e pesquisar dados dos módulos persistidos. |
+| **Update** | Atualizar registro | `UPDATE` | Atualizar perfil, publicações, eventos, grupos e registros editáveis dos demais módulos persistidos. |
+| **Delete** | Excluir registro | `DELETE` | Remover registros conforme as operações disponibilizadas pelos DAOs. |
 
-As operações persistentes são implementadas principalmente em `UsuarioDAO`, `PublicacaoDAO`, `EventoDAO` e `GrupoDAO`. Eventos e grupos também possuem operações específicas de participação, que manipulam suas respectivas tabelas associativas.
-
-Outros controllers possuem operações de cadastro, consulta, edição e exclusão sobre coleções em memória. Nesses casos, a operação não representa persistência no banco.
+As operações são distribuídas entre `UsuarioDAO`, `PublicacaoDAO`, `EventoDAO`, `GrupoDAO`, `MonitoriaDAO`, `MaterialEstudoDAO`, `CompromissoAcademicoDAO` e `MissaoDAO`. Eventos, grupos e missões também possuem operações específicas para gerenciar relações e conclusões.
 
 ### 8.4. Localização do banco
 
@@ -405,10 +418,10 @@ Essa escolha permite demonstrar a experiência pretendida e validar a navegaçã
 
 ### 10.3. Classe de inicialização
 
-A classe de entrada é:
+A classe de entrada é `src.View.TelaPrincipalFX` (declaração `package src.View;`).
 
 ```text
-View.TelaPrincipalFX
+src.View.TelaPrincipalFX
 ```
 
 Ela estende `javafx.application.Application`, inicializa o banco por meio de `BancoDados.inicializar()` e carrega `TelaLogin.fxml`.
@@ -442,7 +455,7 @@ O líder acompanha essa integração e a organização geral do trabalho. O dese
 
 ## 12. Organização do repositório
 
-A estrutura principal observada no ZIP é:
+A estrutura principal da versão atual é:
 
 ```text
 grupo7-main/
@@ -452,17 +465,14 @@ grupo7-main/
 |
 |-- docs/
 |   |-- casos-de-uso.md
+|   |-- lista-casos-de-uso.md
 |   |-- Diagramas/
-|   |   |-- caso1/
-|   |   |-- caso2/
-|   |   |-- caso3/
-|   |   |-- caso4/
-|   |   |-- caso5/
-|   |   |-- caso6/
-|   |   |-- caso7/
-|   |   `-- caso8/
+|   |   |-- caso1/ ... caso14/
+|   |   `-- arquivos UML (.uml) e imagens (.png)
 |   `-- testes/
-|       `-- relatorio1.md
+|       |-- relatorio1.md
+|       |-- relatorio2.md
+|       `-- relatoriofinal.md
 |
 `-- src/
     |-- +libs/
@@ -470,13 +480,14 @@ grupo7-main/
     |   `-- sqlite-jdbc-3.46.0.0.jar
     |
     |-- Controller/
-    |   `-- Controllers de telas e funcionalidades
+    |   `-- 32 classes Controller
     |
     |-- Model/
-    |   `-- Entidades, DAOs, conexão, banco e segurança
+    |   `-- 19 classes de domínio/infraestrutura e 8 DAOs
     |
     |-- View/
-    |   `-- Arquivos FXML e TelaPrincipalFX.java
+    |   |-- TelaPrincipalFX.java
+    |   `-- 17 arquivos FXML
     |
     `-- imagens/
         |-- CampusHub_Logo.png
@@ -484,38 +495,48 @@ grupo7-main/
         `-- Mapa_Campus_Samambaia.png
 ```
 
-A pasta `docs/Diagramas/` contém arquivos `.uml` e imagens `.png` associados aos casos de uso. Os diagramas não são reproduzidos nesta README para manter o documento mais objetivo; os arquivos originais permanecem disponíveis no repositório.
+A pasta `docs/Diagramas/` reúne 14 diretórios de casos de uso, com diagramas UML e imagens correspondentes. O repositório também contém dois documentos de casos de uso (`casos-de-uso.md` e `lista-casos-de-uso.md`) e três relatórios de QA.
 
-O documento `docs/casos-de-uso.md` registra os principais casos de uso previstos. A pasta `docs/testes/` contém um relatório de QA que deve ser interpretado considerando a data e a versão de código nele avaliadas.
+A pasta `src/+libs/` contém as bibliotecas JAR utilizadas pelo projeto. `src/imagens/` reúne os arquivos gráficos utilizados pela interface. Os diretórios `src/Model`, `src/Controller` e `src/View` correspondem aos pacotes Java `src.Model`, `src.Controller` e `src.View`.
 
 ## 13. Testes e situação da validação
 
-O repositório contém `docs/testes/relatorio1.md`, identificado como relatório de QA de **30/11/2026**. Esse documento registra verificações realizadas em commits anteriores e informa resultados de compilação e testes de operações CRUD para classes específicas.
+O repositório contém três relatórios de QA em `docs/testes/`:
 
-O relatório é um registro histórico de validação, não uma garantia de que a versão mais recente do repositório tenha sido integralmente compilada ou testada. Em particular, ele menciona ausência de DAOs em uma versão anterior; esses DAOs estão presentes no ZIP atual (`UsuarioDAO`, `GrupoDAO` e `EventoDAO`, além de `PublicacaoDAO`).
+- `relatorio1.md` — relatório de 30/11/2026.
+- `relatorio2.md` — relatório de 02/12/2026.
+- `relatoriofinal.md` — relatório de 05/12/2026.
 
-Não foi identificado no ZIP um conjunto de testes automatizados configurado por Maven, Gradle ou framework de testes. Assim, a validação documentada deve ser lida como evidência de verificações feitas naquela versão, e não como cobertura automatizada da versão atual.
+O relatório final registra compilação conjunta de 56 classes, carregamento das 17 telas FXML e testes de CRUD. Também registra testes de persistência em SQLite para usuários, eventos, grupos e publicações. Para monitorias, materiais de estudo e compromissos pessoais, aquele relatório registrou armazenamento em memória.
 
-Uma próxima melhoria recomendada é atualizar o relatório de QA após compilar e executar o estado atual do projeto, registrando ambiente, versão do código, cenários testados, resultados e problemas encontrados.
+**Atenção à diferença de versão:** o ZIP atual contém 60 arquivos Java e oito DAOs. Em relação ao escopo descrito no relatório final de 05/12/2026, a versão atual inclui `CompromissoAcademicoDAO`, `MaterialEstudoDAO`, `MissaoDAO` e `MonitoriaDAO`, além das classes e controllers correspondentes. Portanto, os resultados do relatório são evidências históricas da versão testada, não uma validação integral dos quatro DAOs adicionados posteriormente.
+
+No estado atual do ZIP, o inventário estático identifica:
+- 27 classes no diretório `Model` (19 classes de domínio/infraestrutura e 8 DAOs);
+- 32 classes no diretório `Controller`;
+- 1 classe Java de inicialização no diretório `View`;
+- 17 arquivos FXML, cada um associado a um controller declarado.
+
+Não foi identificado um conjunto de testes automatizados configurado por Maven, Gradle ou framework de testes. Recomenda-se atualizar o relatório de QA e executar novamente os testes de compilação, inicialização, persistência e fluxos funcionais para cobrir a versão atual, especialmente os quatro DAOs acrescentados.
 
 ## 14. Limitações conhecidas e próximos passos
 
-O CampusHub é um protótipo acadêmico em evolução. Entre as limitações observadas estão:
+O CampusHub é um protótipo acadêmico em evolução. Entre as limitações observadas nesta versão estão:
 
 - A aplicação executa em desktop e simula uma experiência mobile.
-- A persistência SQLite está implementada para usuários, interesses, publicações, eventos e grupos, incluindo as relações de participação e associação.
-- Monitorias, materiais, agenda, atividades acadêmicas, atlética, modalidades, equipes, campeonatos, notícias, campus e missões utilizam estruturas em memória no estado observado.
+- A persistência SQLite possui oito DAOs: usuários, publicações, eventos, grupos, monitorias, materiais de estudo, compromissos acadêmicos e missões.
+- Atividades acadêmicas, atlética, modalidades, equipes, campeonatos, notícias, campus e pontos de interesse possuem Models e Controllers, mas não possuem DAOs específicos identificados nesta versão.
 - A foto de perfil é referenciada por caminho de arquivo local.
-- Não há sistema de mensagens entre usuários implementado.
-- Não há sistema integrado de notificações implementado.
-- Não existe backend ou API para sincronização entre dispositivos.
+- Não foi identificado sistema de mensagens entre usuários.
+- Não foi identificado sistema integrado de notificações.
+- Não há backend ou API para sincronização entre dispositivos.
 - Não há configuração de build automatizado por Maven ou Gradle.
-- A arquitetura ainda pode evoluir para uma separação mais rigorosa entre apresentação, regras de negócio e persistência.
-- O relatório de QA existente precisa ser complementado com testes da versão atual.
+- A arquitetura pode evoluir para uma separação mais rigorosa entre apresentação, regras de negócio e persistência.
+- O relatório final de QA disponível é anterior à inclusão dos quatro DAOs mais recentes e precisa ser atualizado para validar a versão atual.
 
 ### Próximos passos possíveis
 
-- Persistir os módulos que ainda utilizam dados em memória.
+- Criar DAOs e persistência para os módulos que ainda não possuem acesso próprio ao banco.
 - Fortalecer a separação entre controllers, serviços e repositórios.
 - Ampliar a validação de entradas e o tratamento de erros.
 - Criar testes automatizados para as regras e operações de persistência.
