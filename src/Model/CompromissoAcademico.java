@@ -1,9 +1,9 @@
-package Model;
+package src.Model;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-// Classe responsável por representar compromissos pessoais e eventos acadêmicos.
+// Classe de compromissos pessoais e eventos acadêmicos.
 public class CompromissoAcademico {
     // Tipos de compromisso disponíveis.
     public enum Tipo {
@@ -33,7 +33,7 @@ public class CompromissoAcademico {
         OUTRO
     }
 
-    // Atributos da classe.
+    // Atributos do compromisso.
     private final String id;
     private final String criadorEmail;
     private final String criadorNome;
@@ -75,7 +75,28 @@ public class CompromissoAcademico {
         }
     }
 
-    // Getter do id.
+    // Construtor utilizado pelo DAO para reconstruir um compromisso salvo no banco.
+    public CompromissoAcademico(String id, String criadorEmail, String criadorNome, Tipo tipo,
+                                String titulo, String descricao, LocalDateTime inicio, LocalDateTime fim,
+                                String local, Categoria categoria, Status status, String aprovadorEmail,
+                                LocalDateTime dataCriacao, LocalDateTime dataAtualizacao) {
+        this.id = id;
+        this.criadorEmail = criadorEmail;
+        this.criadorNome = criadorNome;
+        this.tipo = tipo;
+        this.titulo = titulo;
+        this.descricao = descricao;
+        this.inicio = inicio;
+        this.fim = fim;
+        this.local = local;
+        this.categoria = categoria;
+        this.status = status;
+        this.aprovadorEmail = aprovadorEmail;
+        this.dataCriacao = dataCriacao;
+        this.dataAtualizacao = dataAtualizacao;
+    }
+
+    // Getter do id do compromisso.
     public String getId() {
         return id;
     }
@@ -90,42 +111,42 @@ public class CompromissoAcademico {
         return criadorNome;
     }
 
-    // Getter do tipo.
+    // Getter do tipo do compromisso.
     public Tipo getTipo() {
         return tipo;
     }
 
-    // Getter do título.
+    // Getter do título do compromisso.
     public String getTitulo() {
         return titulo;
     }
 
-    // Getter da descrição.
+    // Getter da descrição do compromisso.
     public String getDescricao() {
         return descricao;
     }
 
-    // Getter da data e horário de início.
+    // Getter da data e horário de início do compromisso.
     public LocalDateTime getInicio() {
         return inicio;
     }
 
-    // Getter da data e horário de término.
+    // Getter da data e horário de término do compromisso.
     public LocalDateTime getFim() {
         return fim;
     }
 
-    // Getter do local.
+    // Getter do local do compromisso.
     public String getLocal() {
         return local;
     }
 
-    // Getter da categoria.
+    // Getter da categoria do compromisso.
     public Categoria getCategoria() {
         return categoria;
     }
 
-    // Getter do status.
+    // Getter do status do compromisso.
     public Status getStatus() {
         return status;
     }
@@ -135,12 +156,12 @@ public class CompromissoAcademico {
         return aprovadorEmail;
     }
 
-    // Getter da data de criação.
+    // Getter da data de criação do compromisso.
     public LocalDateTime getDataCriacao() {
         return dataCriacao;
     }
 
-    // Getter da data de atualização.
+    // Getter da data de atualização do compromisso.
     public LocalDateTime getDataAtualizacao() {
         return dataAtualizacao;
     }

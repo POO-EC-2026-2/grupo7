@@ -1,9 +1,9 @@
-package Model;
+package src.Model;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-// Classe responsável por representar materiais de estudo compartilhados por usuários.
+// Classe de materiais de estudo compartilhados por usuários.
 public class MaterialEstudo {
     // Tipos de material de estudo disponíveis.
     public enum Tipo {
@@ -17,7 +17,7 @@ public class MaterialEstudo {
         OUTRO
     }
 
-    // Atributos da classe.
+    // Atributos do material de estudo.
     private final String id;
     private final String autorEmail;
     private final String autorNome;
@@ -45,6 +45,22 @@ public class MaterialEstudo {
         this.link = link;
     }
 
+    // Construtor de hidratação utilizado pelo DAO ao recuperar dados do banco.
+    public MaterialEstudo(String id, String autorEmail, String autorNome, String titulo, String descricao,
+                          String disciplina, Tipo tipo, String link,
+                          LocalDateTime dataCriacao, LocalDateTime dataAtualizacao) {
+        this.id = id;
+        this.autorEmail = autorEmail;
+        this.autorNome = autorNome;
+        this.titulo = titulo;
+        this.descricao = descricao;
+        this.disciplina = disciplina;
+        this.tipo = tipo;
+        this.link = link;
+        this.dataCriacao = dataCriacao;
+        this.dataAtualizacao = dataAtualizacao;
+    }
+
     // Método utilizado para atualizar as informações do material de estudo.
     public void atualizarDados(String titulo, String descricao, String disciplina, Tipo tipo, String link) {
         this.titulo = titulo;
@@ -55,7 +71,7 @@ public class MaterialEstudo {
         this.dataAtualizacao = LocalDateTime.now();
     }
 
-    // Getter do id.
+    // Getter do id do material de estudo.
     public String getId() {
         return id;
     }
@@ -70,37 +86,37 @@ public class MaterialEstudo {
         return autorNome;
     }
 
-    // Getter da data de criação.
+    // Getter da data de criação do material de estudo.
     public LocalDateTime getDataCriacao() {
         return dataCriacao;
     }
 
-    // Getter da data de atualização.
+    // Getter da data de atualização do material de estudo.
     public LocalDateTime getDataAtualizacao() {
         return dataAtualizacao;
     }
 
-    // Getter do título.
+    // Getter do título do material de estudo.
     public String getTitulo() {
         return titulo;
     }
 
-    // Getter da descrição.
+    // Getter da descrição do material de estudo.
     public String getDescricao() {
         return descricao;
     }
 
-    // Getter da disciplina.
+    // Getter da disciplina do material de estudo.
     public String getDisciplina() {
         return disciplina;
     }
 
-    // Getter do tipo.
+    // Getter do tipo do material de estudo.
     public Tipo getTipo() {
         return tipo;
     }
 
-    // Getter do link.
+    // Getter do link do material de estudo.
     public String getLink() {
         return link;
     }

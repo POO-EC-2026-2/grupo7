@@ -1,8 +1,8 @@
-package Model;
+package src.Model;
 
-// Classe responsável por representar uma missão vinculada a um campus e a um ponto de interesse.
+// Classe de missões vinculada a um campus e a um ponto de interesse.
 public class Missao {
-    // Atributos da classe.
+    // Atributos da missão.
     private String id;
     private String campusId;
     private String pontoInteresseId;
@@ -21,7 +21,7 @@ public class Missao {
         this.recompensa = recompensa;
     }
 
-    // Getter do id.
+    // Getter do id da missão.
     public String getId() {
         return id;
     }
@@ -36,22 +36,22 @@ public class Missao {
         return pontoInteresseId;
     }
 
-    // Getter do título.
+    // Getter do título da missão.
     public String getTitulo() {
         return titulo;
     }
 
-    // Getter da descrição.
+    // Getter da descrição da missão.
     public String getDescricao() {
         return descricao;
     }
 
-    // Getter da recompensa.
+    // Getter da recompensa da missão.
     public int getRecompensa() {
         return recompensa;
     }
 
-    // Setter do id.
+    // Setter do id da missão.
     public void setId(String id) {
         this.id = id;
     }
@@ -66,17 +66,17 @@ public class Missao {
         this.pontoInteresseId = pontoInteresseId;
     }
 
-    // Setter do título.
+    // Setter do título da missão.
     public void setTitulo(String titulo) {
         this.titulo = titulo;
     }
 
-    // Setter da descrição.
+    // Setter da descrição da missão.
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 
-    // Setter da recompensa.
+    // Setter da recompensa da missão.
     public void setRecompensa(int recompensa) {
         this.recompensa = recompensa;
     }
