@@ -463,6 +463,10 @@ grupo7-main/
 |-- README.md
 |-- .gitignore
 |
+|-- +libs/
+|   |-- slf4j-api-1.7.36.jar
+|   `-- sqlite-jdbc-3.46.0.0.jar
+|
 |-- docs/
 |   |-- casos-de-uso.md
 |   |-- lista-casos-de-uso.md
@@ -475,10 +479,6 @@ grupo7-main/
 |       |-- relatorio2.md
 |       |-- relatoriofinal.md
 |       `-- relatoriofinal - etapa2.md
-|
-|-- +libs/
-|   |-- slf4j-api-1.7.36.jar
-|   `-- sqlite-jdbc-3.46.0.0.jar
 |
 |-- reports/
 |   `-- relatórios individuais dos integrantes
