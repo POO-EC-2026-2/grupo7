@@ -10,17 +10,29 @@
 
 ## 1. Introdução
 
-Na primeira etapa do CampusHub, atuei como desenvolvedor back-end do grupo. Minha parte foi a modelagem das entidades do sistema e a implementação dos controllers que concentram a lógica de negócio.
+No desenvolvimento do CampusHub, atuei como desenvolvedor back-end do grupo. Minha parte foi a modelagem das entidades do sistema e a implementação dos controllers que concentram a lógica de negócio.
 
 O CampusHub é um protótipo de plataforma universitária que reúne em um só ambiente a parte acadêmica e a parte social da vida na faculdade. A interface foi feita em JavaFX para simular um aplicativo mobile, com módulos de perfil, mural, eventos, grupos, agenda, monitorias, materiais, atlética e mapa universitário.
 
 Vale contextualizar que o projeto já estava em andamento antes de o professor criar o repositório oficial. Nessa fase inicial a divisão de cargos não era seguida à risca e todos mexiam um pouco em tudo. Depois que o GitHub passou a ser o ambiente de versionamento, cada um foi se concentrando mais na sua área, sem que isso impedisse a ajuda entre os integrantes.
 
-No código do projeto, minha contribuição está nos pacotes `Model` e `Controller`, em um total de 31 classes: 16 entidades e 15 controllers. 
+No código do projeto, minha contribuição está nas pastas `src/Model` e `src/Controller`, em um total de 31 classes: 16 entidades e 15 controllers de lógica de negócio. Ao todo, essas pastas reúnem 27 classes no Model e 32 no Controller, já que o restante é formado pelos DAOs e pela conexão com o banco (desenvolvidos pelo líder) e pelos controllers de tela.
 
 ## 2. Desenvolvimento e contribuições individuais
 
-### 2.1. Entidades do Model
+### 2.1. Organização em `src` e pacotes
+
+O código do projeto fica dentro da pasta `src`, que é a raiz dos fontes e dos recursos. Os arquivos estão organizados em três subpastas, e cada classe declara o pacote correspondente:
+
+| Pasta            | Pacote           | Conteúdo                                                                                  |
+| ---------------- | ---------------- | ----------------------------------------------------------------------------------------- |
+| `src/Model/`     | `src.Model`      | Entidades, DAOs, conexão com o banco e segurança de senha.                                |
+| `src/Controller/`| `src.Controller` | Controllers de lógica de negócio e controllers de tela.                                   |
+| `src/View/`      | `src.View`       | Classe de inicialização `TelaPrincipalFX` e as interfaces FXML.                           |
+
+Por isso, as entidades e os controllers descritos neste relatório começam com `package src.Model;` e `package src.Controller;` e importam as demais classes do projeto usando o prefixo `src.`, como em `import src.Model.Usuario;`. Os arquivos FXML apontam para os controllers de tela pelo mesmo caminho (`src.Controller`), e a aplicação é iniciada por `src.View.TelaPrincipalFX`. As bibliotecas do SQLite e do SLF4J ficam em `src/+libs/`.
+
+### 2.2. Entidades do Model (`src/Model`)
 
 As entidades representam os conceitos do domínio universitário que o sistema precisa guardar.
 
@@ -43,38 +55,40 @@ As entidades representam os conceitos do domínio universitário que o sistema p
 | `PontoInteresse.java`        | Ponto do campus, associado a um campus, com categoria, ícone e coordenadas X e Y.                                                                       |
 | `Missao.java`                | Missão ligada a um campus e a um ponto de interesse, com título, descrição e recompensa.                                                                |
 
-### 2.2. Controllers de lógica de negócio
+### 2.3. Controllers de lógica de negócio (`src/Controller`)
 
 Os controllers que escrevi recebem as chamadas das telas, validam os dados e executam as operações do CRUD. Eles se dividem em dois grupos, conforme a forma de armazenamento.
 
-**Controllers ligados ao banco de dados.** Esses quatro controllers delegam a leitura e a escrita aos DAOs desenvolvidos pelo líder, e tratam as falhas de acesso ao banco (`SQLException`) ao invés de ignorá-las.
+**Controllers ligados ao banco de dados.** Esses oito controllers delegam a leitura e a escrita aos DAOs desenvolvidos pelo líder, que ficam em `src/Model`. As falhas de acesso ao banco não são ignoradas: o controller trata o erro ou lança uma exceção com uma mensagem explicando o que não foi possível fazer.
 
-| Classe                     | Descrição                                                                                                                         |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `UsuarioController.java`   | Cadastro, autenticação, busca, atualização de perfil e exclusão de usuários, com validações básicas dos dados informados.         |
-| `EventoController.java`    | Cadastro, listagem, busca, atualização e exclusão de eventos, além de participar e sair de um evento. Evita participação duplicada. |
-| `GrupoController.java`     | Operações de grupos e de participação de membros. Também cadastra alguns grupos iniciais caso ainda não existam.                   |
-| `PublicacaoController.java` | CRUD das publicações do mural. Antes de editar ou excluir, confere se o e-mail do autor é o mesmo do dono da publicação.          |
+| Classe                           | Descrição                                                                                                                               |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `UsuarioController.java`         | Cadastro, autenticação, busca, atualização de perfil e exclusão de usuários, com validações básicas dos dados informados.               |
+| `EventoController.java`          | Cadastro, listagem, busca, atualização e exclusão de eventos, além de participar e sair de um evento. Evita participação duplicada.     |
+| `GrupoController.java`           | Operações de grupos e de participação de membros. Também cadastra alguns grupos iniciais caso ainda não existam.                         |
+| `PublicacaoController.java`      | CRUD das publicações do mural. Antes de editar ou excluir, confere se o e-mail do autor é o mesmo do dono da publicação.                |
+| `AgendaAcademicaController.java` | Compromissos pessoais, sugestão de eventos acadêmicos e fluxo de aprovação e rejeição, além das consultas por usuário.                   |
+| `MaterialEstudoController.java`  | CRUD de materiais, com validação dos campos, conferência de autoria, pesquisa por texto, disciplina e tipo e ordenação por data.         |
+| `MonitoriaController.java`       | CRUD de monitorias, com verificação do autor para editar e excluir.                                                                      |
+| `MissaoController.java`          | Missões do mapa e progresso de cada usuário. Cadastra as missões iniciais se ainda não existirem, registra conclusões e calcula pontos. |
 
-**Controllers que trabalham em memória.** Nos demais módulos os dados ficam em listas dentro do próprio controller. Eles existem enquanto o programa está aberto e são perdidos quando a aplicação é encerrada. Como as telas precisam enxergar os mesmos dados, a maioria usa o padrão Singleton, com construtor privado e o método `getInstancia()`.
+Os quatro primeiros usam `UsuarioDAO`, `EventoDAO`, `GrupoDAO` e `PublicacaoDAO`. Os quatro últimos passaram a usar `CompromissoAcademicoDAO`, `MaterialEstudoDAO`, `MonitoriaDAO` e `MissaoDAO`, que foram adicionados depois ao projeto. Agenda, materiais, monitorias e missões usam o padrão Singleton, com construtor privado e o método `getInstancia()`, porque as telas precisam trabalhar com a mesma instância do controller.
 
-| Classe                               | Descrição                                                                                                                           |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `AgendaAcademicaController.java`     | Compromissos pessoais, sugestão de eventos acadêmicos e fluxo de aprovação e rejeição, além das consultas por usuário.              |
-| `MaterialEstudoController.java`      | CRUD de materiais, com validação dos campos, conferência de autoria, pesquisa por texto, disciplina e tipo e ordenação por data.    |
-| `MonitoriaController.java`           | CRUD de monitorias, com verificação do autor para editar e excluir.                                                                 |
-| `AtividadeAcademicaController.java`  | CRUD de atividades acadêmicas.                                                                                                      |
-| `AtleticaController.java`            | CRUD de atléticas.                                                                                                                  |
-| `CampusController.java`              | CRUD de campi, com um campus de demonstração e filtro por universidade.                                                             |
-| `MissaoController.java`              | Missões do mapa e progresso de cada usuário, usando `Map` e `Set` para relacionar o e-mail às missões concluídas e calcular pontos. |
-| `CampeonatoController.java`          | Carrega campeonatos de demonstração e permite listar e filtrar.                                                                     |
-| `EquipeController.java`              | Carrega equipes de demonstração e permite listar e filtrar.                                                                         |
-| `ModalidadeController.java`          | Carrega modalidades de demonstração e permite listar e filtrar.                                                                     |
-| `NoticiaAtleticaController.java`     | Carrega notícias de demonstração e permite listar e filtrar.                                                                        |
+**Controllers que trabalham em memória.** Nos demais módulos os dados ficam em listas dentro do próprio controller. Eles existem enquanto o programa está aberto e são perdidos quando a aplicação é encerrada. Também usam Singleton para que as telas enxerguem os mesmos dados.
 
-É importante deixar claro que os módulos em memória não estão persistidos no SQLite, e que os dados de campeonatos, equipes, modalidades e notícias são exemplos carregados no construtor. Apenas cadastro e login, perfil, mural, eventos e grupos têm persistência real no banco.
+| Classe                               | Descrição                                                                 |
+| ------------------------------------ | ------------------------------------------------------------------------- |
+| `AtividadeAcademicaController.java`  | CRUD de atividades acadêmicas.                                            |
+| `AtleticaController.java`            | CRUD de atléticas.                                                        |
+| `CampusController.java`              | CRUD de campi, com um campus de demonstração e filtro por universidade.   |
+| `CampeonatoController.java`          | Carrega campeonatos de demonstração e permite listar e filtrar.           |
+| `EquipeController.java`              | Carrega equipes de demonstração e permite listar e filtrar.               |
+| `ModalidadeController.java`          | Carrega modalidades de demonstração e permite listar e filtrar.           |
+| `NoticiaAtleticaController.java`     | Carrega notícias de demonstração e permite listar e filtrar.              |
 
-### 2.3. Recursos de Java utilizados
+É importante deixar claro que esses sete controllers não têm DAO e, portanto, não estão persistidos no SQLite. Os dados de campeonatos, equipes, modalidades e notícias são exemplos carregados no construtor.
+
+### 2.4. Recursos de Java utilizados
 
 Ao escrever essas classes, os principais recursos de Java que usei foram:
 
@@ -85,9 +99,9 @@ Ao escrever essas classes, os principais recursos de Java que usei foram:
 - `UUID` para gerar identificadores únicos, no lugar de usar o nome como identificador.
 - `LocalDateTime` para datas de criação, atualização e ordenação.
 - Padrão Singleton nos controllers que compartilham dados entre telas.
-- Tratamento de exceções com `try/catch` nas chamadas ao banco.
+- Tratamento de exceções, com `try/catch` nas chamadas ao banco e `IllegalStateException` quando uma operação não pode ser concluída.
 
-### 2.4. Integração com os controllers de tela e com os DAOs
+### 2.5. Integração com os controllers de tela e com os DAOs
 
 Os controllers de tela (`TelaEventosController`, `TelaGruposController`, `TelaMuralController`, `TelaLoginController`, `TelaMapaController`, entre outros) foram implementados pelo Samuel e conectam as interfaces FXML do Gustavo ao restante do sistema. Eles chamam as entidades e os métodos, que ficaram sob minha responsabilidade.
 
@@ -99,7 +113,9 @@ Alguns exemplos dessa ligação:
 - `TelaLoginController` usa o `UsuarioController` para autenticar e cadastrar usuários.
 - `TelaMapaController` usa o `MissaoController`, e as telas de agenda, materiais, monitorias e atlética usam, respectivamente, os controllers de agenda, materiais, monitorias, campeonatos, equipes, modalidades e notícias.
 
-Essa etapa foi bastante colaborativa. O Samuel precisava saber quais métodos e quais retornos cada controller oferecia, e eu precisava saber o que as telas esperavam receber. Isso foi resolvido em conversas, alinhamentos frequentes e programação conjunta, inclusive por chamadas.
+O caminho completo de uma operação segue o fluxo Tela, Controller, DAO e SQLite. Ao criar um evento, por exemplo, a tela lê os campos e chama o `EventoController`, que valida os dados e chama o `EventoDAO`. O DAO grava no banco, e a resposta volta pelo mesmo caminho até a tela mostrar sucesso ou erro.
+
+Essa etapa foi bastante colaborativa. O Samuel precisava saber quais métodos e quais retornos cada controller oferecia, e eu precisava saber o que as telas esperavam receber. Isso foi resolvido em conversas, alinhamentos frequentes e programação conjunta, inclusive por chamadas. Os DAOs e a conexão com o banco são de autoria do líder, e meus controllers apenas os consomem.
 
 ## 3. Trabalho em equipe e organização do desenvolvimento
 
@@ -118,16 +134,17 @@ O projeto me deu experiência prática em várias partes da programação orient
 
 - Modelagem de entidades com atributos, construtores, encapsulamento e associação entre objetos.
 - Separação de responsabilidades entre Model, Controller e View, em uma arquitetura inspirada no MVC.
+- Organização de um projeto em pacotes e pastas, e como isso afeta os imports e os caminhos usados pelo JavaFX.
 - Implementação de operações CRUD e de regras como verificação de autoria e impedimento de participação duplicada.
 - Uso de coleções, enums, `UUID`, datas e do padrão Singleton.
 - Diferença entre guardar objetos em uma lista em memória e persistir os dados em um banco.
 - Tratamento de exceções no acesso ao banco.
 - Uso de Git e GitHub em um projeto colaborativo.
 
-Como melhorias para as próximas etapas, acredito que o ponto principal seja levar os módulos que hoje funcionam em memória (agenda, materiais, monitorias, missões e atlética) para o banco de dados, criando os DAOs correspondentes. Também seria interessante ampliar os testes automatizados e definir os contratos entre controllers e telas desde o início, para reduzir os ajustes durante a integração.
+Como melhorias para as próximas etapas, acredito que o ponto principal seja levar para o banco de dados os módulos que ainda funcionam em memória (atividades acadêmicas, atlética, campeonatos, equipes, modalidades, notícias e campus), criando os DAOs correspondentes. Também seria interessante ampliar os testes automatizados e definir os contratos entre controllers e telas desde o início, para reduzir os ajustes durante a integração.
 
 ## 5. Conclusão
 
-Minha participação na primeira etapa do CampusHub foi a construção da base de entidades e dos controllers de lógica de negócio, que sustentam as operações usadas pelas telas. Nos módulos de usuários, eventos, grupos e publicações, esses controllers trabalham junto com a camada de persistência do líder. Nos demais módulos, funcionam em memória, o que atende ao propósito de protótipo, mas é uma limitação a ser resolvida.
+Minha participação no CampusHub foi a construção da base de entidades e dos controllers de lógica de negócio, que sustentam as operações usadas pelas telas. Em oito módulos (usuários, eventos, grupos, publicações, agenda, materiais, monitorias e missões), esses controllers trabalham junto com a camada de persistência do líder. Nos demais, funcionam em memória, o que atende ao propósito de protótipo, mas é uma limitação a ser resolvida.
 
 Considero que o resultado foi satisfatório para o tempo disponível. Ao longo do projeto aprofundei meus conhecimentos em Java, orientação a objetos, MVC e controle de versão, e percebi na prática como back-end, interface e banco de dados dependem de comunicação constante entre os integrantes para funcionar bem em conjunto.
