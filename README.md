@@ -476,14 +476,14 @@ grupo7-main/
 |       |-- relatoriofinal.md
 |       `-- relatoriofinal - etapa2.md
 |
+|-- +libs/
+|   |-- slf4j-api-1.7.36.jar
+|   `-- sqlite-jdbc-3.46.0.0.jar
+|
 |-- reports/
 |   `-- relatórios individuais dos integrantes
 |
 `-- src/
-    |-- +libs/
-    |   |-- slf4j-api-1.7.36.jar
-    |   `-- sqlite-jdbc-3.46.0.0.jar
-    |
     |-- Controller/  (32 classes)
     |-- Model/       (27 classes, incluindo 8 DAOs)
     |-- View/
